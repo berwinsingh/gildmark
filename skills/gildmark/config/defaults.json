@@ -1,0 +1,87 @@
+{
+  "brand": {
+    "name": null,
+    "voice": null,
+    "fonts": {
+      "display": null,
+      "body": null,
+      "mono": null
+    },
+    "colors": {
+      "bg": null,
+      "surface": null,
+      "ink": null,
+      "muted": null,
+      "line": null,
+      "accent": null,
+      "accent_ink": null
+    },
+    "logo": null,
+    "assets_dir": null,
+    "must_use": [],
+    "never_use": []
+  },
+  "stack": "auto",
+  "output_dir": "site",
+  "theme": "auto",
+  "directions": {
+    "count": 3,
+    "prefer": [],
+    "exclude": []
+  },
+  "dials": {
+    "variance": 5,
+    "motion": 4,
+    "density": 4
+  },
+  "gates": {
+    "brief": true,
+    "direction": true,
+    "hero": false
+  },
+  "motion": {
+    "moments": 1,
+    "library": "css",
+    "allow_3d": false,
+    "smooth_scroll": "auto",
+    "effects": []
+  },
+  "copy": {
+    "max_words": 450,
+    "language": "en",
+    "case": "sentence",
+    "missing_facts": "sample"
+  },
+  "imagery": {
+    "source": "commons",
+    "credit": true,
+    "hero_art": "auto"
+  },
+  "inspiration": {
+    "sites": []
+  },
+  "review": {
+    "min_score": 20,
+    "min_dimension": 3,
+    "widths": [
+      320,
+      390,
+      768,
+      1024,
+      1280,
+      1440,
+      1920
+    ],
+    "hero_viewport": [
+      1280,
+      800
+    ],
+    "max_rounds": 3,
+    "history_window": 8
+  },
+  "waivers": [],
+  "companions": {
+    "use_installed": true,
+    "extra": []
+  }
+}

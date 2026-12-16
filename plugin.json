@@ -1,0 +1,5 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gildmark",
+  "description": "A Claude Code skill that designs and builds websites that look made by a good human studio, not by AI: a brief, three directions, a real hero picture, one moment, then scripts that scan for AI tells, shoot every width and refuse to repeat recent builds."
+}

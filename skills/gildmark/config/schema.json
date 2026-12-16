@@ -1,0 +1,375 @@
+{
+  "_doc": "Types: string, int, bool, color (#rgb or #rrggbb), enum, list, object, any. 'nullable' allows null. Unknown keys are errors.",
+  "type": "object",
+  "fields": {
+    "brand": {
+      "type": "object",
+      "fields": {
+        "name": {
+          "type": "string",
+          "nullable": true,
+          "doc": "Brand or business name, used in copy and the logo slot."
+        },
+        "voice": {
+          "type": "string",
+          "nullable": true,
+          "doc": "Tone in a few words, e.g. 'dry, precise, warm'."
+        },
+        "fonts": {
+          "type": "object",
+          "fields": {
+            "display": {
+              "type": "string",
+              "nullable": true,
+              "doc": "Heading family (Google Fonts name or a self-hosted family)."
+            },
+            "body": {
+              "type": "string",
+              "nullable": true,
+              "doc": "Body family."
+            },
+            "mono": {
+              "type": "string",
+              "nullable": true,
+              "doc": "Monospace family for code/data, or null."
+            }
+          }
+        },
+        "colors": {
+          "type": "object",
+          "fields": {
+            "bg": {
+              "type": "color",
+              "nullable": true,
+              "doc": "Page background."
+            },
+            "surface": {
+              "type": "color",
+              "nullable": true,
+              "doc": "Raised or alternate section background."
+            },
+            "ink": {
+              "type": "color",
+              "nullable": true,
+              "doc": "Main text."
+            },
+            "muted": {
+              "type": "color",
+              "nullable": true,
+              "doc": "Secondary text."
+            },
+            "line": {
+              "type": "color",
+              "nullable": true,
+              "doc": "Hairlines and borders."
+            },
+            "accent": {
+              "type": "color",
+              "nullable": true,
+              "doc": "The one accent: primary action + 1-2 details."
+            },
+            "accent_ink": {
+              "type": "color",
+              "nullable": true,
+              "doc": "Text on the accent."
+            }
+          }
+        },
+        "logo": {
+          "type": "string",
+          "nullable": true,
+          "doc": "Path to the logo file (SVG preferred)."
+        },
+        "assets_dir": {
+          "type": "string",
+          "nullable": true,
+          "doc": "Folder with the user's own photos and assets."
+        },
+        "must_use": {
+          "type": "list",
+          "items": "string",
+          "doc": "Things every design must include (e.g. 'the green door photo', 'opening hours')."
+        },
+        "never_use": {
+          "type": "list",
+          "items": "string",
+          "doc": "Things to avoid on top of the floor (e.g. 'serif fonts', 'dark mode')."
+        }
+      }
+    },
+    "stack": {
+      "type": "enum",
+      "values": [
+        "auto",
+        "html",
+        "react",
+        "next",
+        "vue",
+        "svelte",
+        "astro",
+        "tailwind"
+      ],
+      "doc": "Output stack. auto = detect from the project; empty folder = static HTML."
+    },
+    "output_dir": {
+      "type": "string",
+      "doc": "Where a static build is written, relative to the project root."
+    },
+    "theme": {
+      "type": "enum",
+      "values": [
+        "auto",
+        "light",
+        "dark",
+        "both"
+      ],
+      "doc": "auto = chosen from the subject and where it is used."
+    },
+    "directions": {
+      "type": "object",
+      "fields": {
+        "count": {
+          "type": "int",
+          "min": 1,
+          "max": 5,
+          "doc": "How many directions to offer in Phase 3."
+        },
+        "prefer": {
+          "type": "list",
+          "items": "string",
+          "doc": "Direction names from references/directions.md to favour."
+        },
+        "exclude": {
+          "type": "list",
+          "items": "string",
+          "doc": "Direction names never to offer."
+        }
+      }
+    },
+    "dials": {
+      "type": "object",
+      "fields": {
+        "variance": {
+          "type": "int",
+          "min": 1,
+          "max": 10,
+          "doc": "1 = calm, centred, conventional; 10 = asymmetric, editorial, surprising."
+        },
+        "motion": {
+          "type": "int",
+          "min": 1,
+          "max": 10,
+          "doc": "1 = almost static; 10 = one big cinematic moment (still one)."
+        },
+        "density": {
+          "type": "int",
+          "min": 1,
+          "max": 10,
+          "doc": "1 = gallery-airy; 10 = dashboard-dense."
+        }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "fields": {
+        "brief": {
+          "type": "bool",
+          "doc": "Ask the one brief question before designing."
+        },
+        "direction": {
+          "type": "bool",
+          "doc": "Wait for the user's pick of a direction before code."
+        },
+        "hero": {
+          "type": "bool",
+          "doc": "Show the hero screenshot and wait before building the rest."
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "fields": {
+        "moments": {
+          "type": "int",
+          "min": 0,
+          "max": 3,
+          "doc": "Authored motion moments per page (micro-feedback not counted)."
+        },
+        "library": {
+          "type": "enum",
+          "values": [
+            "css",
+            "waapi",
+            "gsap",
+            "motion",
+            "auto"
+          ],
+          "doc": "Animation tool. css = transitions, @keyframes, scroll-driven CSS."
+        },
+        "allow_3d": {
+          "type": "bool",
+          "doc": "Allow WebGL 3D (three.js models, ThreeUI sections). Shader backgrounds and the other effects in references/effects.md do not need it."
+        },
+        "smooth_scroll": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "on",
+            "off"
+          ],
+          "doc": "Lenis smooth scrolling. auto = on for experience pages and for persuade pages taller than five screens, off otherwise; always off under reduced motion."
+        },
+        "effects": {
+          "type": "list",
+          "items": "string",
+          "doc": "Ready-made effects the moment may use (ids from references/effects.md: three, atropos, reactbits, shadergradient, liquid-glass, liquid-logo). Empty = choose what fits."
+        }
+      }
+    },
+    "copy": {
+      "type": "object",
+      "fields": {
+        "max_words": {
+          "type": "int",
+          "min": 50,
+          "max": 5000,
+          "doc": "Visible word budget for a landing page."
+        },
+        "language": {
+          "type": "string",
+          "doc": "Language code for the page copy."
+        },
+        "case": {
+          "type": "enum",
+          "values": [
+            "sentence",
+            "title"
+          ],
+          "doc": "Heading and button case."
+        },
+        "missing_facts": {
+          "type": "enum",
+          "values": [
+            "sample",
+            "slot"
+          ],
+          "doc": "A fact the brief does not give. sample = believable sample content marked data-sample and listed in comp.md, every action reaching a designed end state, and no 'placeholder' or 'coming soon' text on the page (a floor rule). slot = visible marked slots for a live site waiting on facts (the placeholder-copy rule becomes a reflex)."
+        }
+      }
+    },
+    "imagery": {
+      "type": "object",
+      "fields": {
+        "source": {
+          "type": "enum",
+          "values": [
+            "user",
+            "placeholder",
+            "commons",
+            "generate"
+          ],
+          "doc": "user = the user's assets only (stand-ins until supplied); commons = openly licensed photos and public-domain art, credited; generate = also generated scene art from an art brief (asks before any paid call); placeholder = marked stand-ins."
+        },
+        "credit": {
+          "type": "bool",
+          "doc": "Credit third-party photos on the page."
+        },
+        "hero_art": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "on",
+            "off"
+          ],
+          "doc": "Art-directed hero picture (references/art-direction.md). auto = on for persuade/experience pages."
+        }
+      }
+    },
+    "inspiration": {
+      "type": "object",
+      "fields": {
+        "sites": {
+          "type": "list",
+          "items": "string",
+          "doc": "Sites you love (URLs). Studied in the brief for what makes them feel premium; never copied."
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "fields": {
+        "min_score": {
+          "type": "int",
+          "min": 0,
+          "max": 24,
+          "doc": "Rubric score a page must reach before it is reported done."
+        },
+        "min_dimension": {
+          "type": "int",
+          "min": 0,
+          "max": 4,
+          "doc": "Lowest score any single rubric dimension may have (Truth must always be 4)."
+        },
+        "widths": {
+          "type": "list",
+          "items": "int",
+          "doc": "Viewport widths for screenshots and overflow checks."
+        },
+        "hero_viewport": {
+          "type": "list",
+          "items": "int",
+          "doc": "[width, height] where the whole hero must be visible."
+        },
+        "max_rounds": {
+          "type": "int",
+          "min": 1,
+          "max": 5,
+          "doc": "Review-and-fix rounds before reporting as is."
+        },
+        "history_window": {
+          "type": "int",
+          "min": 0,
+          "max": 50,
+          "doc": "How many recent builds (other projects) a new build must not repeat: display face, ground, and (warning) accent, hero shape, moment type. 0 turns the history check off."
+        }
+      }
+    },
+    "waivers": {
+      "type": "list",
+      "items": {
+        "type": "object",
+        "fields": {
+          "rule": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "files": {
+            "type": "list",
+            "items": "string"
+          }
+        },
+        "required": [
+          "rule",
+          "reason"
+        ]
+      },
+      "doc": "slopscan rules allowed on purpose: [{\"rule\": \"hard-offset-shadow\", \"reason\": \"brutalist direction\"}]."
+    },
+    "companions": {
+      "type": "object",
+      "fields": {
+        "use_installed": {
+          "type": "bool",
+          "doc": "Hand a phase to an installed companion skill when it specialises in it."
+        },
+        "extra": {
+          "type": "list",
+          "items": "string",
+          "doc": "Other tools you use (names or URLs), Gildmark mentions them where they fit; it never fetches or installs them."
+        }
+      }
+    }
+  }
+}

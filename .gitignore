@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.gildmark/
+.atelier/
+.oldhand/
+node_modules/
+review/
+shots/
+.gildmark-work/
+.vellum-work/

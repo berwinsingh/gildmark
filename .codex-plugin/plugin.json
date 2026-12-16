@@ -1,0 +1,42 @@
+{
+  "name": "gildmark",
+  "version": "1.0.0",
+  "description": "A Claude Code skill that designs and builds websites that look made by a good human studio, not by AI: a brief, three directions, a real hero picture, one moment, then scripts that scan for AI tells, shoot every width and refuse to repeat recent builds.",
+  "author": {
+    "name": "Berwin Singh",
+    "url": "https://github.com/berwinsingh"
+  },
+  "homepage": "https://github.com/berwinsingh/gildmark",
+  "repository": "https://github.com/berwinsingh/gildmark",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "web-design",
+    "landing-pages",
+    "design-review",
+    "anti-ai-slop",
+    "screenshots",
+    "accessibility",
+    "claude-code"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Gildmark",
+    "shortDescription": "Websites that look hand-made",
+    "longDescription": "Plans like a designer (brief, three directions, one real hero picture), moves like an animator (one moment, reduced-motion safe) and reviews like a hard-nosed studio lead: an AI-tell scanner, screenshots at seven widths, a 24-point rubric scored by a fresh reviewer, and a memory of recent builds so no two sites look alike.",
+    "developerName": "Berwin Singh",
+    "category": "Design",
+    "capabilities": [
+      "Instructions"
+    ],
+    "websiteURL": "https://github.com/berwinsingh/gildmark",
+    "defaultPrompt": [
+      "Use Gildmark to design and build a landing page for my bakery. Ask me for the brief first.",
+      "Use Gildmark to review my site at https://example.com and score it, without changing anything.",
+      "Use Gildmark to treat this page: keep the content, replace the look, and show me before and after."
+    ],
+    "brandColor": "#1C2B4A",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  }
+}

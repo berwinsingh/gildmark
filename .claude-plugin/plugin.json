@@ -1,0 +1,22 @@
+{
+  "name": "gildmark",
+  "version": "1.0.0",
+  "description": "A Claude Code skill that designs and builds websites that look made by a good human studio, not by AI: a brief, three directions, a real hero picture, one moment, then scripts that scan for AI tells, shoot every width and refuse to repeat recent builds.",
+  "author": {
+    "name": "Berwin Singh",
+    "url": "https://github.com/berwinsingh"
+  },
+  "homepage": "https://github.com/berwinsingh/gildmark",
+  "repository": "https://github.com/berwinsingh/gildmark",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "web-design",
+    "landing-pages",
+    "design-review",
+    "anti-ai-slop",
+    "screenshots",
+    "accessibility",
+    "claude-code"
+  ]
+}

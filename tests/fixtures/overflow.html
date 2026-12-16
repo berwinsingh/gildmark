@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overflow fixture</title>
+  <style>
+    body { margin: 0; font-family: Georgia, serif; }
+    .too-wide { width: 2000px; height: 40px; background: #ccc; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Overflow fixture</h1>
+    <div class="too-wide" aria-hidden="true"></div>
+    <p>This page has a 2000px wide element and must be flagged at every width.</p>
+  </main>
+</body>
+</html>

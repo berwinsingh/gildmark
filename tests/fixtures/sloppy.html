@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI Startup</title>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; margin: 0; }
+    .hero { background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%); padding: 13px 22px; }
+    .title { background: linear-gradient(90deg, #6366f1, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
+    .card { transition: all 0.3s ease; box-shadow: 0 0 40px rgba(124, 58, 237, 0.6); border-radius: 14px; }
+    .card:hover { transform: scale(1.08); }
+    .blob { position: absolute; filter: blur(80px); border-radius: 50%; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.2em; font-size: 12px; }
+    .btn { outline: none; transition: width 300ms ease-in; }
+    @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+    @keyframes grow { from { height: 0; } to { height: 200px; } }
+    .note { border-left: 4px solid #6366f1; border-radius: 12px; }
+    .badge { animation: pulse 2s infinite; }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="blob"></div>
+    <p class="eyebrow">Introducing</p>
+    <h1 class="title">Supercharge your <span class="accent">workflow</span></h1>
+    <p>✨ The all-in-one platform to seamlessly unlock your potential. Plan. Track. Ship.</p>
+    <p>Trusted by 10,000+ teams · 99.9% uptime · Rated 4.9/5</p>
+    <button class="btn">Submit</button>
+    <span class="badge">New</span>
+    <a class="pill" href="#">New: AI agents are here →</a>
+  </section>
+  <section>
+    <div class="card"><span>01</span><h3>🚀 Fast</h3><p>Lorem ipsum dolor sit amet.</p><a href="#">Learn more →</a></div>
+    <div class="card"><span>02</span><h3>🔒 Secure</h3><p>Built for teams.</p><a href="#">Learn more →</a></div>
+    <div class="card"><span>03</span><h3>📈 Growth</h3><p>John Doe, CEO at Acme Inc</p><a href="#">Learn more →</a></div>
+    <img src="hero.png">
+  </section>
+</body>
+</html>

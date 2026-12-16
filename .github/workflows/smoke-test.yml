@@ -1,0 +1,38 @@
+name: Validate Gildmark
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # 3.9 has no build for the newest Ubuntu image, so it runs on 22.04.
+          - python-version: "3.9"
+            os: ubuntu-22.04
+          - python-version: "3.12"
+            os: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      # shoot.mjs drives the runner's preinstalled Chrome; CI=true adds --no-sandbox
+      - run: ./scripts/smoke-test.sh
+
+  # main's branch protection requires a check named "validate". It reports the
+  # whole matrix and runs even when a leg fails, because a skipped required
+  # check would count as passing.
+  validate:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.test.result }}" = success

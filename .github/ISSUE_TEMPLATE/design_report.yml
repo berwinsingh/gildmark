@@ -1,0 +1,35 @@
+name: Design report
+description: A page Gildmark built that still looks AI-made, or a tell it missed
+title: "[Design]: "
+labels:
+  - design
+body:
+  - type: markdown
+    attributes:
+      value: The most useful reports show the page and name the tell. Remove private content from screenshots first.
+  - type: textarea
+    id: brief
+    attributes:
+      label: The brief
+      description: What you asked for (topic, tone, any config).
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag in the 1280 and 390 hero shots (shoot.mjs writes them as w1280-hero.png and w390-hero.png).
+    validations:
+      required: true
+  - type: textarea
+    id: tell
+    attributes:
+      label: What gives it away
+      description: The specific tell, and where you have seen it before.
+    validations:
+      required: true
+  - type: textarea
+    id: scan
+    attributes:
+      label: slopscan and shoot output
+      render: text

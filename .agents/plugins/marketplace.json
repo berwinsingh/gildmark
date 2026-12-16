@@ -1,0 +1,21 @@
+{
+  "name": "gildmark",
+  "interface": {
+    "displayName": "Gildmark"
+  },
+  "plugins": [
+    {
+      "name": "gildmark",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/berwinsingh/gildmark.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design"
+    }
+  ]
+}

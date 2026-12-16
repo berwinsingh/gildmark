@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fernhill Roasters: coffee subscription, roasted in Leeds</title>
+  <meta name="description" content="Coffee roasted in Leeds and delivered free across the UK. Explorer, Regular and Office plans in whole bean or ground; pause or cancel online.">
+  <meta name="theme-color" content="#D8C3A0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%23D8C3A0'/%3E%3Crect x='7' y='5' width='18' height='22' fill='%23F6EEDF' stroke='%2324170F' stroke-width='2'/%3E%3Crect x='11' y='10' width='10' height='3' fill='%238F2817'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.31/dist/lenis.css">
+  <style>
+    /* Picks: direction B "Bag and print" (assumed; round 3) | Sofia Sans Condensed 700 display, 500 UI + Source Serif 4 400/600 body |
+       scale: steps -1..6 | kraft (:root, the bag): bg #D8C3A0 surface #F6EEDF ink #24170F muted #5A4130 line #B59C77
+       accent #8F2817 accent-ink #FBF3E6 | ink-blue set (taken from the painting's shadows): bg #222C3B surface #2B3748
+       ink #F1EBDF muted #B3BCC9 line #3A475B; no accent on blue, focus in ink | radius 2px | space 4px base |
+       big contrast: tone (kraft paper for the bag and everything you operate, ink blue for the story) |
+       hero: object (the bag's label overlapping a framed print of Pissarro's coffee drinker) |
+       moment: state-change, the bag label re-prints the line you change | scroll: lenis 1.3.31 */
+    :root {
+      color-scheme: light;
+      --bg: #D8C3A0;
+      --surface: #F6EEDF;
+      --ink: #24170F;
+      --muted: #5A4130;
+      --line: #B59C77;
+      --accent: #8F2817;
+      --accent-ink: #FBF3E6;
+      --focus: #8F2817;
+      --danger: #8F2817;
+      /* the ink-blue set: the same tokens for the story sections */
+      --blue-bg: #222C3B; --blue-surface: #2B3748; --blue-ink: #F1EBDF; --blue-muted: #B3BCC9; --blue-line: #3A475B;
+
+      --font-display: "Sofia Sans Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+      --font-body: "Source Serif 4", Georgia, serif;
+      --step--1: clamp(0.83rem, 0.80rem + 0.15vw, 0.94rem);
+      --step-0: clamp(1.00rem, 0.96rem + 0.20vw, 1.13rem);
+      --step-1: clamp(1.20rem, 1.12rem + 0.40vw, 1.50rem);
+      --step-2: clamp(1.44rem, 1.29rem + 0.75vw, 2.00rem);
+      --step-3: clamp(1.73rem, 1.45rem + 1.40vw, 2.66rem);
+      --step-4: clamp(2.07rem, 1.60rem + 2.35vw, 3.55rem);
+      --step-5: clamp(2.49rem, 1.70rem + 3.95vw, 4.74rem);
+      --step-6: clamp(2.99rem, 1.70rem + 6.40vw, 6.00rem);
+
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.5rem;
+      --space-6: 2rem; --space-7: 3rem; --space-8: 4rem; --space-9: 6rem; --space-10: 8rem;
+      --section: clamp(4rem, 3rem + 5vw, 9rem);
+      --gutter: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+      --max: 76rem;
+      --header: 4rem;
+      --side: max(var(--gutter), (100% - var(--max)) / 2);
+
+      --radius: 2px;
+
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --dur-press: 120ms; --dur-micro: 160ms; --dur-ui: 240ms; --dur-moment: 480ms;
+    }
+    .blue {
+      color-scheme: dark;
+      --bg: var(--blue-bg); --surface: var(--blue-surface); --ink: var(--blue-ink); --muted: var(--blue-muted);
+      --line: var(--blue-line); --focus: var(--blue-ink);
+      background: var(--bg); color: var(--ink);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { overflow-x: clip; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font-body); font-size: var(--step-0); line-height: 1.6;
+      font-variant-numeric: oldstyle-nums;
+      text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    h1, h2, h3 {
+      font-family: var(--font-display); font-weight: 700; font-stretch: 80%;
+      line-height: 1.0; letter-spacing: -0.01em; word-spacing: 0.04em; text-wrap: balance; margin: 0;
+      font-variant-numeric: lining-nums;
+    }
+    h2 { font-size: var(--step-4); }
+    p { margin: 0; text-wrap: pretty; max-width: 62ch; }
+    a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: var(--radius); }
+    .nowrap { white-space: nowrap; }
+
+    .skip { position: absolute; left: var(--space-4); top: -4rem; z-index: 20; min-height: 44px; display: inline-flex; align-items: center; padding: var(--space-2) var(--space-4); background: var(--ink); color: var(--bg); font-family: var(--font-display); }
+    .skip:focus { top: var(--space-4); }
+
+    .wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+    .section { padding-block: var(--section); }
+
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+      min-height: 48px; padding: var(--space-3) var(--space-5);
+      background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent);
+      border-radius: var(--radius); font: 700 var(--step-0)/1 var(--font-display); font-stretch: 90%;
+      text-decoration: none; cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-press) var(--ease-out);
+    }
+    .button:active { transform: scale(0.97); }
+    .button[aria-busy="true"], .button:disabled { opacity: 0.7; cursor: progress; }
+    .button--line { background: transparent; color: var(--ink); border-color: var(--ink); }
+    @media (hover: hover) and (pointer: fine) {
+      .button:hover { background: color-mix(in oklab, var(--accent) 84%, var(--ink)); }
+      .button--line:hover { background: var(--surface); }
+    }
+
+    /* Header */
+    .site-header { position: relative; z-index: 5; }
+    .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); min-height: var(--header); }
+    .wordmark { font-family: var(--font-display); font-weight: 700; font-stretch: 80%; font-size: var(--step-1); text-decoration: none; line-height: 1; display: inline-flex; align-items: center; min-height: 44px; }
+    .nav { display: flex; align-items: center; gap: var(--space-6); }
+    .nav ul { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; }
+    .nav a:not(.button) { font-family: var(--font-display); font-stretch: 90%; font-weight: 500; text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; color: var(--muted); transition: color var(--dur-micro) var(--ease-out); }
+    @media (hover: hover) and (pointer: fine) { .nav a:not(.button):hover { color: var(--ink); } }
+    .nav .button { min-height: 44px; padding-inline: var(--space-4); }
+    .menu-button { display: none; }
+    @media (max-width: 860px) {
+      .menu-button {
+        display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4);
+        background: transparent; color: var(--ink); border: 1px solid var(--ink); border-radius: var(--radius);
+        font: 500 var(--step-0)/1 var(--font-display); cursor: pointer;
+      }
+      @media (hover: hover) and (pointer: fine) { .menu-button:hover { background: var(--surface); } }
+      .nav { display: none; }
+      .nav.is-open {
+        display: flex; flex-direction: column; align-items: stretch; gap: var(--space-4);
+        position: absolute; left: 0; right: 0; top: 100%; padding: var(--space-5) var(--gutter) var(--space-6);
+        background: var(--surface); border-block: 1px solid var(--line);
+      }
+      .nav.is-open ul { flex-direction: column; gap: 0; }
+      .nav.is-open a:not(.button) { font-size: var(--step-1); color: var(--ink); min-height: 48px; }
+    }
+
+    /* Hero: object. The bag's label is pasted over a framed print that bleeds off the left edge. */
+    .hero {
+      display: grid; align-items: center;
+      grid-template-columns: minmax(0, 1fr) min(40rem, 50%) var(--side);
+      min-height: clamp(36rem, calc(100svh - var(--header)), 58rem);
+      padding-bottom: var(--space-6);
+    }
+    .print { grid-column: 1; grid-row: 1; align-self: stretch; margin: 0 -7rem 0 0; position: relative; }
+    .print img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 58% 62%; }
+    .hero-label { grid-column: 2; grid-row: 1; position: relative; z-index: 2; margin-block: var(--space-7); }
+    .hero-label h1 { font-size: var(--step-5); line-height: 0.95; letter-spacing: -0.015em; }
+    .hero-label .lede { font-size: var(--step-1); line-height: 1.4; color: var(--muted); max-width: 32ch; }
+    .hero-month a { color: var(--ink); font-weight: 700; display: inline-block; padding-block: 0.7rem; margin-block: -0.7rem; }
+    .hero-label .button { justify-self: start; }
+    @media (max-width: 799px) {
+      .hero { grid-template-columns: var(--gutter) minmax(0, 1fr) var(--gutter); min-height: 0; padding-bottom: var(--space-8); }
+      .print { grid-column: 1 / -1; grid-row: 1; margin: 0; height: clamp(14rem, 36svh, 24rem); }
+      .print img { object-position: 50% 26%; }
+      .hero-label { grid-column: 2; grid-row: 2; margin-top: calc(-1 * var(--space-8)); margin-bottom: 0; }
+    }
+
+    /* The label (hero and builder share it) */
+    .label {
+      background: var(--surface); color: var(--ink); border-radius: var(--radius); padding: var(--space-4);
+      box-shadow: 0 1px 0 color-mix(in oklab, var(--ink) 20%, transparent);
+    }
+    .label .frame { border: 2px solid var(--ink); padding: clamp(1rem, 0.6rem + 1.4vw, 2rem); display: grid; gap: var(--space-5); }
+    .lbl-top { display: flex; justify-content: space-between; gap: var(--space-4); font-family: var(--font-display); font-stretch: 90%; font-weight: 700; font-size: var(--step--1); border-bottom: 1px solid var(--ink); padding-bottom: var(--space-3); max-width: none; }
+    .lbl-top span:last-child { font-weight: 500; color: var(--muted); }
+
+    /* How it works: the steps as one sentence, notes hanging in the margin */
+    .how-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-6); }
+    .how-grid h2 { grid-column: 1 / -1; }
+    .how-sentence { grid-column: 1 / span 8; max-width: none; font-family: var(--font-display); font-stretch: 85%; font-weight: 500; font-size: var(--step-3); line-height: 1.18; color: var(--muted); }
+    .how-sentence b { color: var(--ink); font-weight: 700; }
+    .how-sentence sup { font-size: 0.5em; vertical-align: 0.8em; margin-left: 0.1em; color: var(--ink); font-weight: 700; line-height: 0; }
+    .how-notes { grid-column: 10 / -1; align-self: start; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); font-size: var(--step--1); line-height: 1.5; color: var(--muted); counter-reset: note; }
+    .how-notes li { counter-increment: note; display: grid; grid-template-columns: 1.5rem 1fr; }
+    .how-notes li::before { content: counter(note); font-family: var(--font-display); font-weight: 700; color: var(--ink); }
+    @media (max-width: 899px) {
+      .how-sentence, .how-notes { grid-column: 1 / -1; }
+      .how-notes { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+    }
+
+    /* This month */
+    .month { border-top: 1px solid var(--line); }
+    .month-grid { display: grid; gap: var(--space-7); }
+    .month-head { display: grid; gap: var(--space-5); }
+    .origin { font-family: var(--font-display); font-weight: 700; font-stretch: 80%; font-size: var(--step-6); line-height: 1; letter-spacing: -0.015em; word-spacing: 0.04em; max-width: none; }
+    .facts { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+    .facts div { padding: var(--space-4) var(--space-5) 0 0; display: grid; gap: var(--space-1); }
+    .facts div + div { padding-left: var(--space-5); border-left: 1px solid var(--line); }
+    .facts dt { font-family: var(--font-display); font-stretch: 90%; font-weight: 500; color: var(--muted); font-size: var(--step--1); }
+    .facts dd { margin: 0; font-family: var(--font-display); font-stretch: 90%; font-weight: 700; font-size: var(--step-1); line-height: 1.2; }
+    .month-text { max-width: 52ch; color: var(--muted); }
+    .notes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+    .notes li { padding: var(--space-6) var(--space-5) var(--space-6) 0; font-family: var(--font-display); font-weight: 700; font-stretch: 80%; font-size: var(--step-5); line-height: 1; }
+    .notes li + li { padding-left: var(--space-5); border-left: 1px solid var(--line); }
+    .notes small { display: block; margin-top: var(--space-3); font: 400 var(--step--1)/1.4 var(--font-body); color: var(--muted); max-width: 30ch; }
+    @media (max-width: 599px) {
+      .facts, .notes { grid-template-columns: 1fr; }
+      .facts div, .facts div + div { padding: var(--space-3) 0; border-left: 0; }
+      .facts div + div { border-top: 1px solid var(--line); }
+      .notes li, .notes li + li { padding: var(--space-4) 0; border-left: 0; }
+      .notes li + li { border-top: 1px solid var(--line); }
+    }
+
+    /* Build your bag */
+    .bag-section { position: relative; }
+    .bag-section::before { content: ""; position: absolute; inset: 0 0 auto 0; height: var(--space-3); background: repeating-linear-gradient(90deg, var(--line) 0 2px, transparent 2px 8px); }
+    .bag-head { display: grid; gap: var(--space-4); margin-bottom: var(--space-8); max-width: 40rem; }
+    .bag-head p { color: var(--muted); font-size: var(--step-1); line-height: 1.45; }
+    .builder { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-8); align-items: start; }
+    .choices { grid-column: 1 / span 7; display: grid; gap: var(--space-9); }
+    .label-col { grid-column: 9 / -1; position: sticky; top: var(--space-6); display: grid; gap: var(--space-4); }
+    fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+    legend { padding: 0; }
+    .legend-row { display: flex; justify-content: flex-end; margin-bottom: var(--space-4); min-height: 44px; }
+    .plans legend { margin-bottom: var(--space-4); }
+    .plans-wrap { position: relative; }
+    @media (min-width: 560px) { .plans-wrap > .legend-row { position: absolute; top: -0.5rem; right: 0; margin: 0; z-index: 1; } }
+    .choices legend { font-family: var(--font-display); font-weight: 700; font-stretch: 85%; font-size: var(--step-2); line-height: 1.05; }
+    .grinds legend { margin-bottom: var(--space-4); }
+
+    .basis { display: none; }
+    .js .basis { display: inline-grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ink); border-radius: var(--radius); padding: 2px; }
+    .basis input, .plan input, .grind input { position: absolute; opacity: 0; pointer-events: none; }
+    .basis label { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-4); font-family: var(--font-display); font-stretch: 90%; font-weight: 500; font-size: var(--step--1); cursor: pointer; border-radius: 1px; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+    .basis input:checked + label { background: var(--ink); color: var(--bg); }
+    .basis input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+    .plan-list { display: grid; border-top: 2px solid var(--ink); }
+    .plan {
+      position: relative; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--space-4);
+      padding: var(--space-5) var(--space-2); border-bottom: 1px solid var(--line); cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .plan .dot, .grind .dot { width: 1.125rem; height: 1.125rem; border: 2px solid var(--ink); border-radius: 50%; align-self: center; display: grid; place-items: center; }
+    .plan .dot::after, .grind .dot::after { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); opacity: 0; transform: scale(0.6); transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+    .plan input:checked ~ .dot::after, .grind input:checked ~ .dot::after { opacity: 1; transform: scale(1); }
+    .plan:has(input:checked), .grind:has(input:checked) { background: color-mix(in oklab, var(--surface) 45%, var(--bg)); }
+    .plan:has(input:focus-visible), .grind:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .plan-name { font-family: var(--font-display); font-weight: 700; font-stretch: 85%; font-size: var(--step-3); line-height: 1; }
+    .plan-spec { grid-column: 2; font-size: var(--step-0); color: var(--muted); margin-top: var(--space-2); }
+    .plan-price { grid-column: 3; grid-row: 1 / span 2; align-self: center; text-align: right; font-family: var(--font-display); font-stretch: 85%; font-variant-numeric: lining-nums tabular-nums; }
+    .plan-price b { display: block; font-weight: 700; font-size: var(--step-3); line-height: 1; }
+    .plan-price small { display: block; font-weight: 500; font-size: var(--step--1); color: var(--muted); margin-top: var(--space-1); }
+    .basis-note { margin-top: var(--space-4); font-size: var(--step--1); color: var(--muted); }
+    @media (hover: hover) and (pointer: fine) { .plan:hover, .grind:hover { background: color-mix(in oklab, var(--surface) 30%, var(--bg)); } }
+
+    .grind-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+    .grind { position: relative; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); column-gap: var(--space-3); align-items: start; align-content: start; padding: var(--space-5) var(--space-4) var(--space-5) var(--space-2); border-bottom: 1px solid var(--line); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
+    .grind:nth-child(odd) { border-right: 1px solid var(--line); }
+    .grind .dot { grid-column: 1; grid-row: 1; margin-top: 0.2rem; align-self: start; }
+    .grind strong { grid-column: 2; grid-row: 1; font-family: var(--font-display); font-stretch: 85%; font-size: var(--step-1); line-height: 1.1; }
+    .grind .for { grid-column: 2; font-size: var(--step--1); color: var(--muted); line-height: 1.45; margin-top: var(--space-1); }
+    .roast-note { margin-top: var(--space-5); color: var(--muted); font-size: var(--step--1); }
+
+    /* The bag: kraft a shade deeper than the ground, a heat-sealed crimp along the top and a one-way valve. */
+    .bag { position: relative; background: color-mix(in oklab, var(--bg) 86%, var(--ink)); border-radius: var(--radius) var(--radius) 6px 6px; padding: var(--space-9) var(--space-5) var(--space-7); }
+    .bag::before { content: ""; position: absolute; left: 0; right: 0; top: var(--space-3); height: var(--space-6); background: repeating-linear-gradient(90deg, color-mix(in oklab, var(--bg) 66%, var(--ink)) 0 2px, transparent 2px 6px); }
+    .bag::after { content: ""; position: absolute; right: var(--space-5); top: calc(var(--space-6) + var(--space-5)); width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 2px solid color-mix(in oklab, var(--bg) 55%, var(--ink)); background: color-mix(in oklab, var(--bg) 92%, var(--ink)); }
+    .bag-label { font-family: var(--font-display); font-stretch: 90%; }
+    .lbl-plan { font-weight: 700; font-stretch: 80%; font-size: var(--step-4); line-height: 0.95; max-width: none; overflow-wrap: anywhere; }
+    .label-col > * { min-width: 0; }
+    .lbl-coffee { font-family: var(--font-body); font-size: var(--step-0); line-height: 1.4; max-width: none; }
+    .bag-label dl { margin: 0; display: grid; }
+    .bag-label dl div { display: grid; grid-template-columns: 6rem 1fr; gap: var(--space-3); padding-block: var(--space-2); border-top: 1px solid var(--line); }
+    .bag-label dt { color: var(--muted); font-weight: 500; font-size: var(--step--1); padding-top: 0.15em; }
+    .bag-label dd { margin: 0; font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
+    .bag-label dd small { display: block; font-weight: 500; color: var(--muted); font-size: var(--step--1); }
+    [data-line] { display: block; }
+    .label-col .button { width: 100%; }
+    .label-col .fine { font-size: var(--step--1); color: var(--muted); }
+
+    /* On narrow screens the label sits after the choices, so a strip of it rides along while you choose. */
+    .mini-label { display: none; }
+    @media (max-width: 959px) and (min-width: 700px) {
+      .choices { grid-column: 1 / span 7; }
+      .label-col { grid-column: 8 / -1; }
+      .bag { padding: var(--space-9) var(--space-3) var(--space-5); }
+      .bag .label { padding: var(--space-2); }
+      .bag-label dl div { grid-template-columns: 4.5rem 1fr; gap: var(--space-2); }
+      .grind-list { grid-template-columns: 1fr; }
+      .grind:nth-child(odd) { border-right: 0; }
+    }
+    @media (max-width: 699px) {
+      .choices, .label-col { grid-column: 1 / -1; }
+      .label-col { position: static; max-width: 30rem; }
+    }
+    @media (max-width: 959px) {
+      .js .choices { padding-bottom: var(--space-6); }
+      .builder { row-gap: var(--space-6); }
+      .js .mini-label {
+        display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-4);
+        position: fixed; left: var(--gutter); right: var(--gutter); bottom: var(--space-3); z-index: 6;
+        background: var(--surface); border: 2px solid var(--ink); border-radius: var(--radius); padding: var(--space-3) var(--space-4);
+        font-family: var(--font-display); font-stretch: 90%; box-shadow: 0 6px 0 color-mix(in oklab, var(--ink) 12%, transparent);
+        visibility: hidden; opacity: 0; transform: translateY(1rem);
+        transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out), visibility 0s linear var(--dur-ui);
+      }
+      .js .mini-label.is-on { visibility: visible; opacity: 1; transform: none; transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out), visibility 0s; }
+      .mini-label strong { font-weight: 700; font-size: var(--step-1); line-height: 1.1; }
+      .mini-label .mini-meta { grid-column: 1; font-weight: 500; font-size: var(--step--1); color: var(--muted); display: flex; flex-wrap: wrap; column-gap: var(--space-2); }
+      .mini-label .mini-meta span { display: inline; }
+      .mini-label .mini-price { grid-column: 2; grid-row: 1 / span 2; font-weight: 700; font-size: var(--step-1); font-variant-numeric: lining-nums tabular-nums; }
+      .mini-label .mini-price span { display: inline; }
+      .mini-label { grid-template-columns: minmax(0, 1fr) auto auto; }
+      .mini-label .mini-go { grid-column: 3; grid-row: 1 / span 2; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4); background: var(--accent); color: var(--accent-ink); border-radius: var(--radius); font-weight: 700; text-decoration: none; }
+    }
+    @media (max-width: 559px) {
+      .grind-list { grid-template-columns: 1fr; }
+      .grind:nth-child(odd) { border-right: 0; }
+      .plan { grid-template-columns: 1.5rem minmax(0, 1fr) auto; column-gap: var(--space-3); }
+    }
+
+    /* Start form: the end state */
+    .start { border-top: 1px solid var(--line); }
+    .start-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-7); }
+    .start-intro { grid-column: 1 / span 5; display: grid; gap: var(--space-4); align-content: start; }
+    .start-intro p { color: var(--muted); }
+    .start-intro .summary { color: var(--ink); font-family: var(--font-display); font-stretch: 90%; font-weight: 700; font-size: var(--step-1); line-height: 1.3; }
+    .start-form { grid-column: 7 / -1; display: grid; gap: var(--space-5); }
+    .field { display: grid; gap: var(--space-2); }
+    .field label { font-family: var(--font-display); font-stretch: 90%; font-weight: 700; }
+    .field input {
+      min-height: 48px; padding: var(--space-3) var(--space-4); border: 1px solid var(--muted); border-radius: var(--radius);
+      background: var(--surface); color: var(--ink); font: 400 var(--step-0)/1.3 var(--font-body);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .field input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-color: var(--ink); }
+    .field input[aria-invalid="true"] { border-color: var(--danger); border-width: 2px; }
+    .field .help { font-size: var(--step--1); color: var(--muted); }
+    .field .error { font-size: var(--step--1); color: var(--danger); font-weight: 600; }
+    .field .error:empty { display: none; }
+    .start-form .button { justify-self: start; }
+    .confirm { grid-column: 7 / -1; display: grid; gap: var(--space-4); align-content: start; border: 2px solid var(--ink); padding: var(--space-6); background: var(--surface); }
+    .confirm h3 { font-size: var(--step-3); }
+    .confirm[hidden] { display: none; }
+    .confirm:focus { outline: none; }
+    .confirm:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    @media (max-width: 899px) { .start-intro, .start-form, .confirm { grid-column: 1 / -1; } }
+
+    /* FAQ: the top three answered in full, the rest behind one disclosure */
+    .faq-grid { display: grid; gap: var(--space-7); }
+    .faq-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+    .qa { display: grid; gap: var(--space-3); align-content: start; border-top: 2px solid var(--ink); padding-top: var(--space-4); }
+    .qa h3 { font-size: var(--step-2); line-height: 1.1; font-stretch: 85%; }
+    .qa p { color: var(--muted); }
+    .more { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .more summary {
+      list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--space-4);
+      min-height: 64px; font-family: var(--font-display); font-stretch: 90%; font-weight: 700; font-size: var(--step-1);
+    }
+    .more summary::-webkit-details-marker { display: none; }
+    .more summary::after { content: "+"; font-weight: 500; font-size: var(--step-2); transition: transform var(--dur-ui) var(--ease-out); }
+    .more[open] summary::after { transform: rotate(45deg); }
+    .more:not([open]) > .faq-top { display: none; }
+    .more > .faq-top { padding-block: var(--space-4) var(--space-7); }
+    @media (hover: hover) and (pointer: fine) { .more summary:hover { text-decoration: underline; text-underline-offset: 0.2em; } }
+    @media (max-width: 899px) { .faq-top { grid-template-columns: 1fr; gap: var(--space-6); } }
+
+    /* Footer */
+    .site-footer { border-top: 1px solid var(--line); padding-block: var(--space-8) var(--space-7); font-size: var(--step--1); color: var(--muted); }
+    .foot-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-6); }
+    .foot-brand { grid-column: 1 / span 5; display: grid; gap: var(--space-3); align-content: start; }
+    .foot-brand .wordmark { color: var(--ink); font-size: var(--step-3); }
+    .foot-links { grid-column: 6 / span 3; list-style: none; margin: 0; padding: 0; display: grid; align-content: start; }
+    .foot-links a { display: inline-flex; min-height: 44px; align-items: center; color: var(--ink); font-family: var(--font-display); font-stretch: 90%; font-weight: 500; font-size: var(--step-0); text-decoration: none; }
+    @media (hover: hover) and (pointer: fine) { .foot-links a:hover { text-decoration: underline; } }
+    .credit { grid-column: 9 / -1; }
+    .credit a { color: var(--ink); }
+    .legal { grid-column: 1 / -1; max-width: none; padding-top: var(--space-5); border-top: 1px solid var(--line); }
+    @media (max-width: 799px) { .foot-brand, .foot-links, .credit { grid-column: 1 / -1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="#main" aria-label="Fernhill Roasters, back to the top">Fernhill Roasters</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#this-month">This month</a></li>
+          <li><a href="#plans">Plans</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+        <a class="button button--line" href="#plans">Start a subscription</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <figure class="print" data-frame style="margin-block:0">
+        <img src="assets/pissarro-young-peasant-coffee.webp"
+             srcset="assets/pissarro-young-peasant-coffee-843.webp 843w, assets/pissarro-young-peasant-coffee.webp 1686w"
+             sizes="(min-width: 800px) 60vw, 100vw" width="1686" height="2040" fetchpriority="high"
+             alt="A painting of a young woman by a window in morning light, holding a bowl of coffee in one hand and stirring it with a spoon.">
+      </figure>
+      <div class="hero-label label">
+        <div class="frame">
+          <p class="lbl-top"><span>Fernhill Roasters</span><span class="hero-month"><a href="#this-month">This month: Huila, Colombia</a></span></p>
+          <h1 id="hero-title">Coffee roasted in Leeds, delivered to&nbsp;you.</h1>
+          <p class="lede">Fortnightly bags from <span data-source="user">£9.50</span>, or <span data-source="user">2kg</span> a month for the office. Free UK&nbsp;delivery.</p>
+          <a class="button" href="#plans">Start a subscription</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="blue section how" id="how" aria-labelledby="how-title">
+      <div class="wrap how-grid">
+        <h2 id="how-title">How it works</h2>
+        <p class="how-sentence"><b>Choose</b> a plan and a grind.<sup>1</sup> <b>We roast</b> your coffee in Leeds and deliver it to your door, free.<sup>2</sup> <b>Pause or cancel</b> online whenever you&nbsp;like.</p>
+        <ol class="how-notes" aria-label="Notes 1 and 2 on the steps above">
+          <li id="note-1"><span>Explorer, Regular or Office. Whole bean, or ground for filter, espresso or cafetière.</span></li>
+          <li id="note-2"><span data-sample>We roast on Tuesdays and post on Wednesdays.<!-- SAMPLE: replace with the real roast and dispatch days --></span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="blue section month" id="this-month" aria-labelledby="month-title">
+      <div class="wrap month-grid">
+        <div class="month-head">
+          <h2 id="month-title">This month’s coffee</h2>
+          <p class="origin">Huila, Colombia</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Grown by</dt><dd>La Esperanza cooperative</dd></div>
+          <div><dt>Process</dt><dd>Washed</dd></div>
+          <div><dt>Roasted in</dt><dd>Leeds</dd></div>
+        </dl>
+        <p class="month-text">Washed means the cooperative’s farmers take the fruit off the beans before they dry, which tends to give a clean, clear cup. In this one you’ll find:</p>
+        <ul class="notes" aria-label="Tasting notes">
+          <li>Red apple</li>
+          <li>Panela<small>Unrefined whole cane sugar, the kind sold in blocks across Colombia.</small></li>
+          <li>Cocoa</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bag-section" id="plans" aria-labelledby="plans-title">
+      <div class="wrap section">
+        <div class="bag-head">
+          <h2 id="plans-title">Build your bag</h2>
+          <p>Pick a plan and a grind. The label shows exactly what we’ll pack, and every plan has free UK&nbsp;delivery.</p>
+        </div>
+        <div class="builder" id="builder">
+          <div class="choices">
+            <div class="plans-wrap">
+            <div class="legend-row">
+                <div class="basis" role="radiogroup" aria-label="Show prices">
+                  <input type="radio" name="basis" id="basis-delivery" value="delivery" checked><label for="basis-delivery">Per delivery</label>
+                  <input type="radio" name="basis" id="basis-month" value="month"><label for="basis-month">Per month</label>
+                </div>
+              </div>
+            <fieldset class="plans">
+              <legend>1. Choose a plan</legend>
+              <div class="plan-list">
+                <label class="plan">
+                  <input type="radio" name="plan" value="explorer" form="start-form" checked>
+                  <span class="dot" aria-hidden="true"></span>
+                  <span class="plan-name">Explorer</span>
+                  <span class="plan-price" data-delivery="£9.50|per bag" data-month="£20.58|a month, on average"><b data-source="user">£9.50</b><small>per bag</small></span>
+                  <span class="plan-spec"><span data-source="user">250g</span> every 2 weeks. About a cup a day.</span>
+                </label>
+                <label class="plan">
+                  <input type="radio" name="plan" value="regular" form="start-form">
+                  <span class="dot" aria-hidden="true"></span>
+                  <span class="plan-name">Regular</span>
+                  <span class="plan-price" data-delivery="£17|per bag" data-month="£36.83|a month, on average"><b data-source="user">£17</b><small>per bag</small></span>
+                  <span class="plan-spec"><span data-source="user">500g</span> every 2 weeks. Two cups a day, or two people.</span>
+                </label>
+                <label class="plan">
+                  <input type="radio" name="plan" value="office" form="start-form">
+                  <span class="dot" aria-hidden="true"></span>
+                  <span class="plan-name">Office</span>
+                  <span class="plan-price" data-delivery="£58|a month" data-month="£58|a month"><b data-source="user">£58</b><small>a month</small></span>
+                  <span class="plan-spec"><span data-source="user">2kg</span> once a month. A team, a studio, a busy kitchen.</span>
+                </label>
+              </div>
+              <p class="basis-note">Per month is an average for the fortnightly plans: 26 deliveries a year, divided by twelve. Office is already monthly.</p>
+            </fieldset>
+            </div>
+
+            <fieldset class="grinds">
+              <legend>2. Choose a roast and grind</legend>
+              <div class="grind-list">
+                <label class="grind"><input type="radio" name="grind" value="Whole bean" data-roast="Filter roast" form="start-form" checked><span class="dot" aria-hidden="true"></span><strong>Whole bean</strong><span class="for">For your own grinder. Keeps fresh longest.</span></label>
+                <label class="grind"><input type="radio" name="grind" value="Filter" data-roast="Filter roast" form="start-form"><span class="dot" aria-hidden="true"></span><strong>Filter</strong><span class="for">Medium. Pour-over, AeroPress, batch brewers.</span></label>
+                <label class="grind"><input type="radio" name="grind" value="Espresso" data-roast="Espresso roast" form="start-form"><span class="dot" aria-hidden="true"></span><strong>Espresso</strong><span class="for">Fine. Espresso machines and stovetop pots.</span></label>
+                <label class="grind"><input type="radio" name="grind" value="Cafetière" data-roast="Filter roast" form="start-form"><span class="dot" aria-hidden="true"></span><strong>Cafetière</strong><span class="for">Coarse. French press and cold brew.</span></label>
+              </div>
+              <p class="roast-note" data-sample>Whole bean, filter and cafetière come from our filter roast. Espresso gets a slightly longer espresso roast.<!-- SAMPLE: confirm the two roast profiles --></p>
+            </fieldset>
+
+            <div class="mini-label">
+              <strong data-line="plan">Explorer</strong>
+              <p class="mini-meta"><span data-line="weight">250g</span><span data-line="cadence">Every 2 weeks</span><span data-line="grind">Whole bean</span></p>
+              <p class="mini-price"><span data-line="price">£9.50 per bag</span></p>
+              <a class="mini-go" href="#start">Start</a>
+            </div>
+          </div>
+
+          <div class="label-col">
+            <div class="bag">
+            <div class="bag-label label" aria-live="polite" id="bag-label">
+              <div class="frame">
+                <p class="lbl-top"><span>Fernhill Roasters</span><span>Roasted in Leeds</span></p>
+                <p class="lbl-plan"><span data-line="plan">Explorer</span></p>
+                <p class="lbl-coffee">Huila, Colombia. Washed. Red apple, panela, cocoa.</p>
+                <dl>
+                  <div><dt>Weight</dt><dd><span data-line="weight">250g</span></dd></div>
+                  <div><dt>Arrives</dt><dd><span data-line="cadence">Every 2 weeks</span></dd></div>
+                  <div><dt>Grind</dt><dd><span data-line="grind">Whole bean</span></dd></div>
+                  <div><dt>Roast</dt><dd data-sample><span data-line="roast">Filter roast</span><!-- SAMPLE: roast profile per grind, confirm --></dd></div>
+                  <div><dt>Price</dt><dd><span data-line="price">£9.50 per bag</span><small data-line="permonth">About £20.58 a month</small></dd></div>
+                  <div><dt>Delivery</dt><dd>Free, UK-wide</dd></div>
+                </dl>
+              </div>
+            </div>
+            </div>
+            <a class="button" href="#start" id="to-start">Start with this bag</a>
+            <p class="fine">Pause or cancel online, any time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section start" id="start" aria-labelledby="start-title">
+      <div class="wrap start-grid">
+        <div class="start-intro">
+          <h2 id="start-title">Start your subscription</h2>
+          <p class="summary" id="summary">Explorer: 250g every 2 weeks, whole bean. £9.50 per bag, free UK delivery.</p>
+          <p data-sample>Leave your details and we’ll email you a link to add payment and your delivery address. Your first bag goes out with the Wednesday post after that.<!-- SAMPLE: confirm the sign-up flow and first dispatch --></p>
+        </div>
+        <!-- NEEDS: form endpoint (subscription sign-up): set action. Fields: name, email, postcode, plan, grind. -->
+        <form class="start-form" id="start-form" method="post" novalidate>
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+            <p class="error" id="e-name" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="h-email e-email">
+            <p class="help" id="h-email" data-sample>We send the link to add payment and your delivery address here.<!-- SAMPLE: confirm the sign-up flow --></p>
+            <p class="error" id="e-email" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-postcode">UK postcode</label>
+            <input id="f-postcode" name="postcode" type="text" autocomplete="postal-code" required aria-describedby="h-post e-post" style="max-width: 14rem">
+            <p class="help" id="h-post">We deliver free to UK addresses.</p>
+            <p class="error" id="e-post" aria-live="polite"></p>
+          </div>
+          <button class="button" type="submit">Start my subscription</button>
+        </form>
+        <div class="confirm" id="confirm" tabindex="-1" hidden>
+          <h3 id="confirm-title">Your bag is set.</h3>
+          <p id="confirm-detail">Explorer: 250g every 2 weeks, whole bean.</p>
+          <p data-sample>Look out for an email at <strong data-email>your address</strong> with the link to add payment.<!-- SAMPLE: confirm the sign-up flow --></p>
+          <button class="button button--line" type="button" id="edit-again">Change my choices</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="blue section faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <h2 id="faq-title">Questions</h2>
+        <div class="faq-top">
+          <div class="qa">
+            <h3>When does my first bag arrive?</h3>
+            <p data-sample>We roast on Tuesdays and post on Wednesdays. Sign up by Sunday and your first bag goes out that week; after that it follows your plan.<!-- SAMPLE: replace with the real roast and cut-off days --></p>
+          </div>
+          <div class="qa">
+            <h3>Can I pause or cancel?</h3>
+            <p>Yes, any time, online.</p>
+          </div>
+          <div class="qa">
+            <h3>Which grind should I choose?</h3>
+            <p>Whole bean if you own a grinder. Otherwise: filter for pour-over and AeroPress, espresso for machines and stovetop pots, cafetière for a French press.</p>
+          </div>
+        </div>
+        <details class="more">
+          <summary>Three more questions</summary>
+          <div class="faq-top">
+            <div class="qa">
+              <h3>Can I change my plan or grind later?</h3>
+              <p data-sample>Yes. Change either online before roast day and the next bag follows it.<!-- SAMPLE: confirm the cut-off for changes --></p>
+            </div>
+            <div class="qa">
+              <h3>Is it the same coffee every time?</h3>
+              <p data-sample>No. We choose a new coffee each month, and the label on your bag says what it is. This month it’s a washed coffee from the La Esperanza cooperative in Huila, Colombia.<!-- SAMPLE: confirm the monthly rotation --></p>
+            </div>
+            <div class="qa">
+              <h3>Who is the Office plan for?</h3>
+              <p>Teams, studios and kitchens that get through a lot of coffee. It’s 2kg once a month for £58, whole bean or ground. At about 15g a cup, that’s around 130 cups.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="blue site-footer">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <a class="wordmark" href="#main">Fernhill Roasters</a>
+        <p>A small coffee roastery in Leeds, roasting for subscribers across the UK.</p>
+      </div>
+      <ul class="foot-links">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#this-month">This month’s coffee</a></li>
+        <li><a href="#plans">Plans and grinds</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+      <p class="credit">Painting: Camille Pissarro, <cite>Young Peasant Having Her Coffee</cite>, 1881. Art Institute of Chicago, Potter Palmer Collection. Public domain (CC0), via the <a href="https://www.artic.edu/artworks/81548/young-peasant-having-her-coffee">Art Institute’s open access collection</a>.</p>
+      <p class="legal">© 2026 Fernhill Roasters, Leeds.</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lenis@1.3.31/dist/lenis.min.js" defer></script>
+  <script>
+  (() => {
+    const reduceQuery = matchMedia("(prefers-reduced-motion: reduce)");
+    const reduced = () => reduceQuery.matches;
+
+    // Smooth scrolling (Lenis 1.3.31): only when motion is allowed and the library loaded; follows the setting live.
+    const startLenis = () => { if (!reduced() && window.Lenis && !window.lenis) window.lenis = new Lenis({ autoRaf: true, anchors: true }); };
+    window.addEventListener("load", startLenis);
+    reduceQuery.addEventListener("change", () => {
+      if (reduced() && window.lenis) { window.lenis.destroy(); window.lenis = null; } else startLenis();
+    });
+
+    // Menu
+    const menuBtn = document.querySelector(".menu-button");
+    const nav = document.getElementById("site-nav");
+    const closeMenu = () => { nav.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", "false"); };
+    menuBtn.addEventListener("click", () => {
+      const open = !nav.classList.contains("is-open");
+      nav.classList.toggle("is-open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      if (open) nav.querySelector("a").focus();
+    });
+    nav.addEventListener("click", (e) => { if (e.target.closest("a")) closeMenu(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("is-open")) { closeMenu(); menuBtn.focus(); } });
+
+    // The bag builder
+    const PLANS = {
+      explorer: { name: "Explorer", weight: "250g", cadence: "Every 2 weeks", bag: "£9.50", per: "per bag", month: "£20.58", short: "250g every 2 weeks" },
+      regular:  { name: "Regular",  weight: "500g", cadence: "Every 2 weeks", bag: "£17",   per: "per bag", month: "£36.83", short: "500g every 2 weeks" },
+      office:   { name: "Office",   weight: "2kg",  cadence: "Once a month",  bag: "£58",   per: "a month", month: "£58",    short: "2kg once a month" }
+    };
+    const builder = document.getElementById("builder");
+    const checked = (name) => document.querySelector(`input[name="${name}"]:checked`);
+
+    // The moment: a changed line on the label re-prints, left to right, in steps like a label printer.
+    const print = (key, text, animate) => {
+      document.querySelectorAll(`[data-line="${key}"]`).forEach((el) => {
+        if (el.textContent === text) return;
+        el.textContent = text;
+        if (!animate || reduced() || !el.animate) return;
+        el.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)" }], { duration: 480, easing: "steps(12, end)" });
+      });
+    };
+
+    const state = () => {
+      const plan = checked("plan").value, g = checked("grind");
+      return { plan, p: PLANS[plan], grind: g.value, roast: g.dataset.roast, basis: checked("basis").value };
+    };
+
+    const render = (animate) => {
+      const s = state();
+      print("plan", s.p.name, animate);
+      print("weight", s.p.weight, animate);
+      print("cadence", s.p.cadence, animate);
+      print("grind", s.grind, animate);
+      print("roast", s.roast, animate);
+      print("price", `${s.p.bag} ${s.p.per}`, animate);
+      print("permonth", s.plan === "office" ? "2kg a month" : `About ${s.p.month} a month`, animate);
+      builder.querySelectorAll(".plan-price").forEach((el) => {
+        const [v, unit] = el.dataset[s.basis].split("|");
+        el.querySelector("b").textContent = v;
+        el.querySelector("small").textContent = unit;
+      });
+      document.getElementById("summary").textContent = `${s.p.name}: ${s.p.short}, ${s.grind.toLowerCase()}. ${s.p.bag} ${s.p.per}, free UK delivery.`;
+      document.getElementById("to-start").textContent = `Start with ${s.p.name}`;
+    };
+    builder.addEventListener("change", (e) => render(e.target.name !== "basis"));
+
+    // Narrow screens: show the label strip only while the choices are on screen and the full label is not.
+    const mini = document.querySelector(".mini-label");
+    mini.querySelector(".mini-go").addEventListener("click", (e) => { e.preventDefault(); document.getElementById("to-start").click(); });
+    if ("IntersectionObserver" in window) {
+      const seen = { choices: false, label: false };
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { seen[en.target === mini.parentElement ? "choices" : "label"] = en.isIntersecting; });
+        mini.classList.toggle("is-on", seen.choices && !seen.label);
+      }, { rootMargin: "0px 0px -20% 0px" });
+      io.observe(mini.parentElement); io.observe(document.getElementById("bag-label"));
+    }
+    render(false);
+
+    // Hand-off from the label to the form
+    document.getElementById("to-start").addEventListener("click", (e) => {
+      e.preventDefault();
+      const target = document.getElementById("start");
+      const focusName = () => document.getElementById("f-name").focus({ preventScroll: true });
+      if (window.lenis) window.lenis.scrollTo(target, { onComplete: focusName });
+      else { target.scrollIntoView({ behavior: reduced() ? "auto" : "smooth" }); setTimeout(focusName, reduced() ? 0 : 500); }
+    });
+
+    // The sign-up form: validates in place, ends on a confirmation.
+    const start = document.getElementById("start-form");
+    const confirmBox = document.getElementById("confirm");
+    const checks = {
+      "f-name": [(v) => v.trim().length > 0, "Add your name so we can put it on the parcel."],
+      "f-email": [(v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()), "That email isn’t complete. It needs an @ and a domain, like name@example.co.uk."],
+      "f-postcode": [(v) => /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i.test(v.trim()), "Enter a full UK postcode, like LS6 2AA."]
+    };
+    const errId = { "f-name": "e-name", "f-email": "e-email", "f-postcode": "e-post" };
+    const validate = (input) => {
+      const [ok, msg] = checks[input.id];
+      const good = ok(input.value);
+      input.setAttribute("aria-invalid", String(!good));
+      document.getElementById(errId[input.id]).textContent = good ? "" : msg;
+      return good;
+    };
+    Object.keys(checks).forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener("blur", () => { if (el.value) validate(el); });
+      el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") validate(el); });
+    });
+    start.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inputs = Object.keys(checks).map((id) => document.getElementById(id));
+      const bad = inputs.filter((el) => !validate(el));
+      if (bad.length) { bad[0].focus(); return; }
+      const btn = start.querySelector('button[type="submit"]');
+      if (btn.disabled) return;
+      btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.textContent = "Saving your bag…";
+      // NEEDS: POST new FormData(start) to the subscription endpoint; show the confirmation on success.
+      setTimeout(() => {
+        const s = state();
+        document.getElementById("confirm-title").textContent = `Your bag is set, ${inputs[0].value.trim().split(/\s+/)[0]}.`;
+        confirmBox.querySelector("[data-email]").textContent = inputs[1].value.trim();
+        document.getElementById("confirm-detail").textContent = `${s.p.name}: ${s.p.short}, ${s.grind.toLowerCase()}, ${s.p.bag} ${s.p.per} with free UK delivery.`;
+        start.hidden = true; confirmBox.hidden = false; confirmBox.focus();
+        btn.disabled = false; btn.removeAttribute("aria-busy"); btn.textContent = "Start my subscription";
+      }, 600);
+    });
+    document.getElementById("edit-again").addEventListener("click", () => {
+      confirmBox.hidden = true; start.hidden = false;
+      const target = document.getElementById("plans");
+      if (window.lenis) window.lenis.scrollTo(target); else target.scrollIntoView();
+      checked("plan").focus({ preventScroll: true });
+    });
+  })();
+  </script>
+</body>
+</html>

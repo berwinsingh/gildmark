@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview, Quarry web – Tallyline</title>
+  <meta name="description" content="Tallyline Overview: weekly active users, activation, retention, session length, daily active users and the top events for a product workspace.">
+  <meta name="theme-color" content="#101317">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23101317'/%3E%3Cpath d='M8 9v14M12.5 9v14M17 9v14M21.5 9v14M6 20l20-8' stroke='%23E6CE5C' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+  <style>
+    /* Picks: direction B "Chalk on graphite" (assumed: bolder, nobody to pick) | faces Hanken Grotesk 400/500/600, JetBrains Mono 400 for event identifiers and code only |
+       scale 13/14/16/18/20-24/24-32 px, readout 40-72 px | tokens bg #101317 surface #171B20 ink #E6E9ED muted #9AA3AD line #2A3038 accent #E6CE5C accent-ink #101317 (+ success #5FC48D, danger #F08A7E) |
+       radius 6px / 4px | spacing 4px scale | big contrast: scale (the scrubbed day's number, very large, over a dense quiet page) |
+       hero archetype: product (operate page; the chart is the visual) | moment: interaction, the scrub: pointer or arrow keys walk the DAU line day by day, the readout steps old to new value; weekly tally strokes on the x axis |
+       scroll: native | mode: operate */
+    :root {
+      color-scheme: dark;
+      --bg: #101317;
+      --surface: #171B20;
+      --ink: #E6E9ED;
+      --muted: #9AA3AD;
+      --line: #2A3038;
+      --accent: #E6CE5C;
+      --accent-ink: #101317;
+      --success: #5FC48D;
+      --danger: #F08A7E;
+
+      --tint: color-mix(in oklab, var(--ink) 5%, var(--bg));
+      --tint-2: color-mix(in oklab, var(--ink) 9%, var(--bg));
+      --accent-soft: color-mix(in oklab, var(--accent) 14%, var(--bg));
+
+      --font-display: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+      --font-body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+      --step--2: 0.8125rem;
+      --step--1: 0.875rem;
+      --step-0: 1rem;
+      --step-1: 1.125rem;
+      --step-2: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+      --step-3: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+      --step-4: clamp(2.5rem, 1.6rem + 3.2vw, 4.5rem);
+
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.5rem;
+      --space-6: 2rem; --space-7: 3rem; --space-8: 4rem; --space-9: 6rem; --space-10: 8rem;
+      --gutter: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+      --side: 15rem;
+      --max: 92rem;
+
+      --radius: 6px;
+      --radius-s: 4px;
+
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+      --dur-press: 120ms; --dur-micro: 160ms; --dur-ui: 240ms; --dur-panel: 320ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font-body); font-size: var(--step-0); line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    svg { display: block; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+    p { margin: 0; text-wrap: pretty; }
+    a { color: inherit; text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+    code, pre { font-family: var(--font-mono); font-size: var(--step--2); font-variant-ligatures: none; }
+    button, input, select { font: inherit; color: inherit; }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-s); }
+    [hidden] { display: none !important; }
+    html:not(.js) :is([data-range-tools], [data-export], .legend, .trend-tools, .preview, .ws, .filters, .topbar .iconbtn) { display: none !important; }
+    .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    .skip { position: absolute; left: var(--space-4); top: calc(-1 * var(--space-8)); z-index: 30; display: inline-flex; align-items: center; min-height: 44px; padding: var(--space-2) var(--space-4); background: var(--accent); color: var(--accent-ink); border-radius: var(--radius-s); }
+    .skip:focus { top: var(--space-4); }
+
+    .muted { color: var(--muted); }
+    .small { font-size: var(--step--1); }
+    .xsmall { font-size: var(--step--2); }
+    .icon { width: 1.125rem; height: 1.125rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ---------- shell ---------- */
+    .app { min-height: 100dvh; }
+    @media (min-width: 1024px) {
+      .app { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); }
+    }
+    .side {
+      display: none;
+      position: sticky; top: 0; height: 100dvh;
+      flex-direction: column; gap: var(--space-6);
+      padding: var(--space-5) var(--space-4);
+      border-right: 1px solid var(--line);
+    }
+    @media (min-width: 1024px) { .side { display: flex; } .topbar { display: none !important; } }
+
+    .brand { display: flex; align-items: center; gap: var(--space-3); font-weight: 600; font-size: var(--step-1); letter-spacing: -0.01em; text-decoration: none; padding-inline: var(--space-2); min-height: 44px; }
+    .brand svg { width: 1.5rem; height: 1.5rem; }
+
+    .nav { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+    .nav a {
+      display: flex; align-items: center; gap: var(--space-3);
+      min-height: 44px; padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius); color: var(--muted); text-decoration: none; font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav a[aria-current="page"] { background: var(--accent-soft); color: var(--ink); }
+    .nav a[aria-current="page"] .icon { color: var(--accent); }
+    @media (hover: hover) and (pointer: fine) { .nav a:not([aria-current]):hover { background: var(--tint); color: var(--ink); } }
+
+    .side-foot { margin-top: auto; display: grid; gap: var(--space-2); padding-inline: var(--space-3); font-size: var(--step--2); color: var(--muted); }
+    .side-foot kbd, .footer kbd { font-family: var(--font-mono); font-size: var(--step--2); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 0 var(--space-1); color: var(--ink); }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; gap: var(--space-2);
+      padding: var(--space-2) var(--gutter);
+      background: var(--bg); border-bottom: 1px solid var(--line);
+    }
+    .iconbtn {
+      display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0;
+      background: transparent; border: 1px solid transparent; border-radius: var(--radius); cursor: pointer; color: var(--ink);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-press) var(--ease-out);
+    }
+    .iconbtn:active { transform: scale(0.96); }
+    @media (hover: hover) and (pointer: fine) { .iconbtn:hover { background: var(--tint); } }
+
+    .drawer {
+      margin: 0; padding: var(--space-5) var(--space-4); border: 0; border-right: 1px solid var(--line);
+      width: min(20rem, 86%); height: 100dvh; max-height: none; max-width: none;
+      background: var(--bg); color: var(--ink);
+      display: none; flex-direction: column; gap: var(--space-6);
+    }
+    .drawer[open] { display: flex; }
+    .drawer::backdrop { background: color-mix(in oklab, var(--bg) 70%, transparent); }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; }
+    @media (prefers-reduced-motion: no-preference) {
+      .drawer[open] { animation: drawer-in var(--dur-panel) var(--ease-drawer); }
+      @keyframes drawer-in { from { transform: translateX(-100%); } to { transform: none; } }
+    }
+
+    .main { min-width: 0; padding: var(--space-5) var(--gutter) var(--space-8); container: main / inline-size; }
+    .main > * { max-width: var(--max); margin-inline: auto; }
+    @media (min-width: 1024px) { .main > * { margin-inline: 0; } }
+
+    /* ---------- page head ---------- */
+    .pagehead { display: grid; gap: var(--space-4); padding-bottom: var(--space-5); }
+    .pagehead-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4) var(--space-5); }
+    @container main (min-width: 60rem) { .pagehead-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; } }
+    .pagehead .note { margin-top: var(--space-1); }
+    .titleblock { display: grid; gap: var(--space-1); min-width: 0; }
+    .titleblock h1 { font-size: var(--step-3); }
+    .titleblock h1:focus { outline: none; }
+    .titleblock h1:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+
+    .ws { position: relative; justify-self: start; }
+    .ws-btn {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      min-height: 40px; padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+      background: transparent; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer;
+      font-size: var(--step--1); font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .ws-btn .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--success); }
+    .ws-btn .plat { color: var(--muted); font-weight: 400; }
+    @media (hover: hover) and (pointer: fine) { .ws-btn:hover { background: var(--tint); } }
+    @media (max-width: 767px) { .ws-btn { min-height: 44px; } }
+    .menu {
+      position: absolute; z-index: 20; top: calc(100% + var(--space-2)); left: 0;
+      min-width: 16rem; padding: var(--space-2); margin: 0; list-style: none;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: 0 12px 32px color-mix(in oklab, black 45%, transparent);
+      transform-origin: top left;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .menu:not([hidden]) { animation: pop var(--dur-ui) var(--ease-out); }
+      @keyframes pop { from { opacity: 0; transform: scale(0.96) translateY(-4px); } to { opacity: 1; transform: none; } }
+    }
+    .menu button {
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--space-1) var(--space-3); width: 100%;
+      min-height: 44px; padding: var(--space-2) var(--space-3); text-align: left;
+      background: transparent; border: 0; border-radius: var(--radius-s); cursor: pointer;
+    }
+    .menu button span:last-child { color: var(--muted); font-size: var(--step--2); }
+    .menu button[aria-checked="true"] { background: var(--accent-soft); }
+    .menu button:hover, .menu button:focus-visible { background: var(--tint-2); }
+
+    .seg { display: inline-flex; margin: 0; padding: 2px; border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
+    .seg legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .seg label { position: relative; display: block; }
+    .seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+    .seg span {
+      display: grid; place-items: center; min-height: 34px; padding: 0 var(--space-3);
+      border-radius: var(--radius-s); font-size: var(--step--1); font-weight: 500; color: var(--muted); white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .seg input:checked + span { background: var(--accent-soft); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 45%, transparent); }
+    .seg:disabled span, .seg input:disabled + span { opacity: 0.5; cursor: not-allowed; }
+    .seg:disabled input { cursor: not-allowed; }
+    .input:disabled, .switch:has(input:disabled) { opacity: 0.5; cursor: not-allowed; }
+    .seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+    @media (hover: hover) and (pointer: fine) { .seg input:not(:checked):hover + span { color: var(--ink); background: var(--tint); } }
+    @media (max-width: 767px) {
+      .tools { width: 100%; }
+      .range-wrap { width: 100%; }
+      .seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+      .seg span { min-height: 42px; }
+    }
+
+    .range-wrap { position: relative; }
+    .custom {
+      position: absolute; z-index: 20; top: calc(100% + var(--space-2)); right: 0;
+      width: min(22rem, calc(100vw - 2 * var(--gutter)));
+      display: grid; gap: var(--space-4); padding: var(--space-4);
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: 0 12px 32px color-mix(in oklab, black 45%, transparent);
+      transform-origin: top right;
+    }
+    @media (prefers-reduced-motion: no-preference) { .custom:not([hidden]) { animation: pop var(--dur-ui) var(--ease-out); } }
+    @media (max-width: 767px) { .custom { left: 0; right: auto; width: 100%; } }
+    .custom-fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+
+    .field { display: grid; gap: var(--space-1); }
+    .field label, .field .label { font-size: var(--step--1); font-weight: 500; }
+    .input {
+      min-height: 40px; width: 100%; padding: var(--space-2) var(--space-3); font-size: var(--step--1);
+      background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-s);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    @media (max-width: 767px) { .input { min-height: 44px; font-size: var(--step-0); } }
+    .input:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+    .input[aria-invalid="true"] { border-color: var(--danger); }
+    select.input { appearance: none; padding-right: var(--space-7); background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+    input[type="date"].input { color-scheme: dark; }
+    .error { color: var(--danger); font-size: var(--step--1); }
+    .ok { color: var(--success); font-size: var(--step--1); }
+    .help { color: var(--muted); font-size: var(--step--2); }
+
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+      min-height: 40px; padding: var(--space-2) var(--space-4);
+      background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent);
+      border-radius: var(--radius); font-weight: 600; font-size: var(--step--1); text-decoration: none; cursor: pointer; white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-press) var(--ease-out);
+    }
+    .button:active { transform: scale(0.97); }
+    .button--quiet { background: transparent; color: var(--ink); border-color: var(--line); font-weight: 500; }
+    .button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    @media (hover: hover) and (pointer: fine) {
+      .button:not(:disabled):hover { background: color-mix(in oklab, var(--accent) 86%, var(--ink)); }
+      .button--quiet:not(:disabled):hover { background: var(--tint); border-color: var(--tint-2); }
+    }
+    @media (max-width: 767px) { .button { min-height: 44px; } }
+    .row-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: flex-end; }
+
+    .note { display: flex; align-items: flex-start; gap: var(--space-2); font-size: var(--step--1); color: var(--muted); padding-block: var(--space-3); border-top: 1px solid var(--line); }
+    .note > span { text-wrap: pretty; }
+    .note .icon { margin-top: 0.125rem; color: var(--accent); }
+    .note strong { color: var(--ink); font-weight: 500; }
+
+    /* ---------- overview top: chart + KPI ledger ---------- */
+    .ov-top { display: grid; gap: 0 var(--space-7); grid-template-columns: minmax(0, 1fr); }
+    @container main (min-width: 56rem) {
+      .ov-top { grid-template-columns: minmax(0, 1fr) 18rem; align-items: start; }
+      .ledger.ledger { border-left: 1px solid var(--line); padding: var(--space-5) 0 var(--space-2) var(--space-6); }
+      .ledger .val { font-size: var(--step-3); }
+    }
+    .ledger { display: grid; align-content: start; gap: var(--space-3); padding-top: var(--space-5); }
+    .ledger-head { display: grid; gap: var(--space-1); }
+    .kpis { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; border-top: 1px solid var(--line); }
+    @container main (min-width: 37.5rem) and (max-width: 55.99rem) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); }
+      .kpis .kpi:nth-child(2) { border-top: 0; }
+    }
+    .kpi { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1) var(--space-4); padding: var(--space-4) 0; min-width: 0; }
+    .kpi + .kpi { border-top: 1px solid var(--line); }
+    .kpi dd { display: contents; }
+    .kpi dt { grid-column: 1; grid-row: 1; align-self: baseline; font-size: var(--step--1); font-weight: 500; }
+    .kpi .def { grid-column: 1; grid-row: 2; align-self: start; font-size: var(--step--2); color: var(--muted); text-wrap: balance; }
+    .kpi .val { grid-column: 2; grid-row: 1; justify-self: end; align-self: baseline; font-size: var(--step-2); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; }
+    .kpi .unit { font-size: 0.6em; color: var(--muted); margin-left: 0.1em; }
+    .kpi .chg { grid-column: 2; grid-row: 2; justify-self: end; align-self: start; }
+    .kpi .sk-val { grid-column: 2; grid-row: 1; justify-self: end; }
+    .kpi .sk-line { grid-column: 1; grid-row: 2; }
+    .chg { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--step--1); white-space: nowrap; }
+    .chg .icon { width: 0.875rem; height: 0.875rem; stroke-width: 2; }
+    .up { color: var(--success); }
+    .down { color: var(--danger); }
+    .flat { color: var(--muted); }
+    .chg .vs { color: var(--muted); white-space: normal; }
+
+    /* ---------- trend ---------- */
+    .trend { padding-block: var(--space-5) var(--space-5); display: grid; gap: var(--space-4); min-width: 0; }
+    .trend-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }
+    .readout { display: grid; gap: var(--space-1); min-width: 0; }
+    .readout h2 { font-size: var(--step-1); font-weight: 500; color: var(--muted); }
+    .readout-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); }
+    .ro-num { font-size: var(--step-4); font-weight: 500; letter-spacing: -0.035em; line-height: 1; display: inline-flex; }
+    .ro-num .dg { display: inline-block; overflow: hidden; padding-block: 0.06em; margin-block: -0.06em; }
+    .ro-num .dg > span { display: inline-block; }
+    .ro-meta { display: grid; gap: 0; font-size: var(--step--1); }
+    .trend-tools { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+
+    .switch { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 40px; cursor: pointer; font-size: var(--step--1); }
+    .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .switch .track { width: 2rem; height: 1.125rem; border-radius: 1rem; background: var(--tint-2); border: 1px solid var(--line); position: relative; transition: background-color var(--dur-micro) var(--ease-out); }
+    .switch .track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--muted); transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out); }
+    .switch input:checked + .track { background: var(--accent-soft); border-color: color-mix(in oklab, var(--accent) 55%, transparent); }
+    .switch input:checked + .track::after { transform: translateX(0.875rem); background: var(--accent); }
+    .switch input:focus-visible + .track { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (max-width: 767px) { .switch { min-height: 44px; } }
+
+    .legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-size: var(--step--2); color: var(--muted); margin: 0; padding: 0; list-style: none; }
+    .legend li { display: inline-flex; align-items: center; gap: var(--space-2); }
+    .legend i { width: 1.25rem; height: 0; border-top: 2px solid var(--accent); }
+    .legend i.prev { border-top: 2px dashed var(--muted); }
+    .legend i.wknd { height: 0.75rem; border: 0; background: var(--tint-2); }
+    .tally-key { width: 1.375rem; height: 0.75rem; fill: none; stroke: var(--ink); stroke-opacity: 0.8; stroke-width: 1.5; stroke-linecap: round; }
+    .trend-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); }
+
+    .chart { position: relative; height: clamp(15rem, 10rem + 14vw, 21rem); border-radius: var(--radius); touch-action: pan-y; }
+    .chart:focus-visible { outline-offset: 4px; }
+    .chart svg { width: 100%; height: 100%; overflow: visible; }
+    .chart text { fill: var(--muted); font-size: 13px; font-family: var(--font-body); font-variant-numeric: tabular-nums; }
+    .chart .grid { stroke: var(--line); stroke-width: 1; }
+    .chart .base { stroke: var(--muted); stroke-opacity: 0.6; }
+    .chart .tick { stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; }
+    .chart .gate { stroke: var(--ink); stroke-opacity: 0.8; stroke-width: 1.5; stroke-linecap: round; }
+    .chart .gate.part { stroke-opacity: 0.45; }
+    .chart .ghost { fill: none; stroke: var(--tint-2); stroke-width: 3; stroke-linejoin: round; }
+    .chart .wknd { fill: color-mix(in oklab, var(--ink) 4%, var(--bg)); }
+    .chart .area { fill: color-mix(in oklab, var(--accent) 5%, transparent); }
+    .chart .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .chart .prevline { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .chart .annot { stroke: var(--ink); stroke-opacity: 0.35; stroke-dasharray: 2 3; }
+    .chart .annot-label { fill: var(--ink); }
+    .chart .cursor { stroke: var(--ink); stroke-opacity: 0.45; }
+    .chart .dot { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+    .chart .pdot { fill: var(--muted); stroke: var(--bg); stroke-width: 2; }
+    .chart .crs { transition: transform var(--dur-press) var(--ease-out); }
+    .chart.dragging .crs { transition: none; }
+
+    .tip {
+      position: absolute; top: 0; left: 0; z-index: 5; pointer-events: none;
+      min-width: 10.5rem; padding: var(--space-2) var(--space-3);
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-s);
+      box-shadow: 0 8px 24px color-mix(in oklab, black 40%, transparent);
+      font-size: var(--step--2); line-height: 1.45;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .tip b { font-weight: 600; font-size: var(--step--1); }
+    .tip .row { display: flex; justify-content: space-between; gap: var(--space-4); }
+
+    .daytable { max-height: 20rem; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+    .daytable table { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+    .daytable th, .daytable td { padding: var(--space-2) var(--space-4); text-align: right; border-bottom: 1px solid var(--line); }
+    .daytable th:first-child, .daytable td:first-child { text-align: left; }
+    .daytable thead th { position: sticky; top: 0; background: var(--surface); font-weight: 500; color: var(--muted); }
+
+    /* ---------- events ---------- */
+    .events { padding-top: var(--space-6); display: grid; gap: var(--space-4); border-top: 1px solid var(--line); }
+    .events-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }
+    .events-head h2 { font-size: var(--step-2); }
+    .filters { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-end; }
+    .filters .field { min-width: 0; }
+    .filters .q { width: 15rem; }
+    .filters .cat { width: 11rem; }
+    @media (max-width: 599px) { .filters { width: 100%; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; } .filters .btn-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .filters [data-export] { width: 44px; padding: 0; } .filters .q, .filters .cat { width: auto; } }
+
+    .tbl { width: 100%; border-collapse: collapse; font-size: var(--step--1); table-layout: auto; }
+    .tbl th, .tbl td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); text-align: right; vertical-align: middle; }
+    .tbl th:first-child, .tbl td:first-child { text-align: left; padding-left: 0; }
+    .tbl td { height: 44px; }
+    .tbl thead th { font-weight: 500; color: var(--muted); padding-top: 0; white-space: nowrap; }
+    .tbl tbody tr { transition: background-color var(--dur-micro) var(--ease-out); }
+    @media (hover: hover) and (pointer: fine) { .tbl tbody tr:hover { background: var(--tint); } }
+    .tbl code { font-size: var(--step--2); color: var(--ink); word-break: normal; overflow-wrap: normal; }
+    .tbl .cat-col { color: var(--muted); text-align: left; }
+    .tbl .count-cell { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--space-3); }
+    .tbl .count-cell .n { min-width: 9ch; text-align: right; }
+    .tbl .bar { display: block; height: 4px; width: 4rem; background: var(--tint-2); border-radius: 2px; overflow: hidden; }
+    .tbl .bar i { display: block; height: 100%; background: color-mix(in oklab, var(--accent) 70%, var(--bg)); transform-origin: left; }
+    .sort {
+      display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-2) 0; min-height: 36px;
+      background: none; border: 0; color: inherit; font-weight: 500; cursor: pointer; white-space: nowrap;
+    }
+    .sort .icon { width: 0.875rem; height: 0.875rem; opacity: 0.35; transition: transform var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out); }
+    th[aria-sort] .sort { color: var(--ink); }
+    th[aria-sort] .sort .icon { opacity: 1; color: var(--accent); }
+    th[aria-sort="ascending"] .sort .icon { transform: rotate(180deg); }
+    @media (hover: hover) and (pointer: fine) { .sort:hover { color: var(--ink); } }
+    @media (max-width: 767px) { .tbl .cat-col { display: none; } .sort { min-height: 44px; } }
+    @media (max-width: 479px) {
+      .tbl th, .tbl td { padding-inline: var(--space-2); }
+      .tbl .bar { display: none; }
+      .tbl .count-cell .n { min-width: 0; }
+      .tbl thead th, .tbl .sort { white-space: normal; text-align: inherit; }
+    }
+    @media (max-width: 359px) { .tbl th, .tbl td { padding-inline: var(--space-1); } .tbl .chg .icon, .tbl .sort .icon { display: none; } .tbl .sort { min-width: 44px; justify-content: flex-end; } .tbl th:first-child .sort { justify-content: flex-start; } }
+    .sort .sm { display: none; }
+    @media (max-width: 479px) { .sort .lg { display: none; } .sort .sm { display: inline; } }
+    .tbl-empty td { text-align: left !important; padding: var(--space-6) 0 !important; color: var(--muted); height: auto; }
+    .linkbtn { background: none; border: 0; padding: var(--space-2) 0; color: var(--ink); text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer; min-height: 44px; }
+
+    .pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); font-size: var(--step--1); }
+    .pager .btns { display: flex; gap: var(--space-2); }
+
+    /* ---------- states ---------- */
+    .sk { display: block; border-radius: var(--radius-s); background: var(--tint-2); }
+    .sk-val { height: 1.75rem; width: 6rem; margin-block: var(--space-1); }
+    .sk-line { height: 0.75rem; width: 8rem; }
+    .sk-chart { height: 100%; background: linear-gradient(to top, var(--tint) 0 1px, transparent 1px) 0 0 / 100% 25%; border-bottom: 1px solid var(--line); border-radius: 0; }
+    .sk-row td { height: 44px; }
+    .sk-row .sk { height: 0.75rem; max-width: 100%; }
+    @media (prefers-reduced-motion: no-preference) {
+      .sk { animation: breathe 1.6s var(--ease-out) infinite alternate; }
+      @keyframes breathe { from { opacity: 1; } to { opacity: 0.5; } }
+    }
+    .panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); justify-items: start; padding: var(--space-6) 0 var(--space-7); max-width: 44rem; }
+    .panel h2 { font-size: var(--step-2); }
+    .panel p { color: var(--muted); max-width: 60ch; }
+    .panel .icon { width: 1.5rem; height: 1.5rem; }
+    .panel--error .icon { color: var(--danger); }
+    .snippet { position: relative; width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .snippet pre { margin: 0; padding: var(--space-4); overflow-x: auto; color: var(--ink); line-height: 1.6; }
+
+    .preview { margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+    .preview .seg { border-color: var(--line); }
+
+    .toast {
+      position: fixed; z-index: 40; left: 50%; bottom: var(--space-5);
+      max-width: calc(100% - 2 * var(--gutter)); padding: var(--space-3) var(--space-4);
+      background: var(--ink); color: var(--bg); border-radius: var(--radius); font-size: var(--step--1); font-weight: 500;
+      transform: translateX(-50%); transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out);
+    }
+    .toast[data-hide] { opacity: 0; transform: translate(-50%, 8px); pointer-events: none; }
+
+    /* ---------- other views ---------- */
+    .subhead { font-size: var(--step-1); }
+    .view-body { display: grid; gap: var(--space-6); padding-top: var(--space-5); }
+    .funnel { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; max-width: 56rem; }
+    .funnel li { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) 5rem; gap: var(--space-2) var(--space-4); align-items: center; }
+    .funnel .fbar { height: 1.75rem; background: var(--tint); border-radius: var(--radius-s); overflow: hidden; }
+    .funnel .fbar i { display: block; height: 100%; background: var(--accent); }
+    .funnel .fnum { text-align: right; }
+    .funnel code { display: block; }
+    .funnel .fconv { grid-column: 2 / -1; font-size: var(--step--2); color: var(--muted); margin-top: calc(-1 * var(--space-2)); }
+    @media (max-width: 599px) { .funnel li { grid-template-columns: minmax(0, 1fr) auto; } .funnel .fbar { grid-column: 1 / -1; grid-row: 2; } .funnel .fconv { grid-column: 1 / -1; margin-top: 0; } }
+
+    .cohort-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+    .cohort { border-collapse: collapse; font-size: var(--step--1); min-width: 40rem; width: 100%; }
+    .cohort th, .cohort td { padding: var(--space-2) var(--space-3); text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    .cohort th:first-child, .cohort td:first-child { text-align: left; }
+    .cohort tbody th, .cohort thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--bg); }
+    .cohort thead th { color: var(--muted); font-weight: 500; }
+    .cohort td.c { border-left: 1px solid var(--bg); }
+
+    .settings { display: grid; gap: var(--space-5); max-width: 32rem; }
+    .settings fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+    .settings legend { font-size: var(--step--1); font-weight: 500; margin-bottom: var(--space-2); }
+    .radio { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; cursor: pointer; font-size: var(--step--1); }
+    .radio input { width: 1.125rem; height: 1.125rem; accent-color: var(--accent); margin: 0; }
+
+    .footer { margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); justify-content: space-between; font-size: var(--step--2); color: var(--muted); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-mark" viewBox="0 0 24 24"><path d="M5 5v14M9.5 5v14M14 5v14M18.5 5v14M3 15.5 21 8.5" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="4" rx="1"/><rect x="13.5" y="10.5" width="7" height="10" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M4 5h16M7 10h10M10 15h4M11.5 20h1"/></symbol>
+    <symbol id="i-retention" viewBox="0 0 24 24"><path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM4 16h4v4H4z"/></symbol>
+    <symbol id="i-events" viewBox="0 0 24 24"><path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-flat" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+    <symbol id="i-sortarrow" viewBox="0 0 24 24"><path d="M12 5v14M7 14l5 5 5-5"/></symbol>
+    <symbol id="i-sortboth" viewBox="0 0 24 24"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="app">
+    <aside class="side" aria-label="Tallyline">
+      <a class="brand" href="#overview"><svg aria-hidden="true"><use href="#i-mark"/></svg>Tallyline</a>
+      <nav aria-label="Main">
+        <ul class="nav" data-nav>
+          <li><a href="#overview" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-overview"/></svg>Overview</a></li>
+          <li><a href="#funnels"><svg class="icon" aria-hidden="true"><use href="#i-funnel"/></svg>Funnels</a></li>
+          <li><a href="#retention"><svg class="icon" aria-hidden="true"><use href="#i-retention"/></svg>Retention</a></li>
+          <li><a href="#events"><svg class="icon" aria-hidden="true"><use href="#i-events"/></svg>Events</a></li>
+          <li><a href="#settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>Settings</a></li>
+        </ul>
+      </nav>
+      <div class="side-foot">
+        <p>Data through 15&nbsp;Dec 2026, 23:59 <span data-tz>UTC</span></p>
+        <p>Press <kbd>/</kbd> to filter events</p>
+      </div>
+    </aside>
+
+    <header class="topbar">
+      <button class="iconbtn" type="button" data-open-drawer aria-haspopup="dialog" aria-controls="drawer"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="vh">Open navigation</span></button>
+      <a class="brand" href="#overview"><svg aria-hidden="true"><use href="#i-mark"/></svg>Tallyline</a>
+    </header>
+
+    <dialog class="drawer" id="drawer" aria-label="Navigation">
+      <div class="drawer-head">
+        <a class="brand" href="#overview"><svg aria-hidden="true"><use href="#i-mark"/></svg>Tallyline</a>
+        <button class="iconbtn" type="button" data-close-drawer><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span class="vh">Close navigation</span></button>
+      </div>
+      <nav aria-label="Main">
+        <ul class="nav" data-nav>
+          <li><a href="#overview" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-overview"/></svg>Overview</a></li>
+          <li><a href="#funnels"><svg class="icon" aria-hidden="true"><use href="#i-funnel"/></svg>Funnels</a></li>
+          <li><a href="#retention"><svg class="icon" aria-hidden="true"><use href="#i-retention"/></svg>Retention</a></li>
+          <li><a href="#events"><svg class="icon" aria-hidden="true"><use href="#i-events"/></svg>Events</a></li>
+          <li><a href="#settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>Settings</a></li>
+        </ul>
+      </nav>
+      <div class="side-foot">
+        <p>Data through 15&nbsp;Dec 2026, 23:59 <span data-tz>UTC</span></p>
+      </div>
+    </dialog>
+
+    <main class="main" id="main" tabindex="-1">
+      <div class="pagehead">
+        <div class="ws">
+          <button class="ws-btn" type="button" id="ws-btn" aria-haspopup="true" aria-expanded="false" aria-controls="ws-menu">
+            <span class="dot" aria-hidden="true"></span>
+            <span><span class="vh">Workspace: </span><span data-ws-name>Quarry web</span></span>
+            <span class="plat" data-ws-plat>Web app</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg>
+          </button>
+          <ul class="menu" id="ws-menu" role="menu" aria-label="Switch workspace" hidden></ul>
+        </div>
+        <div class="pagehead-row">
+          <div class="titleblock">
+            <h1 id="page-title" tabindex="-1">Overview</h1>
+            <p class="muted small" id="page-sub">Last 30 days: 16&nbsp;Nov – 15&nbsp;Dec 2026, compared with 17&nbsp;Oct – 15&nbsp;Nov</p>
+          </div>
+          <div class="tools">
+            <div class="range-wrap" data-range-tools>
+              <fieldset class="seg" id="range">
+                <legend>Date range</legend>
+                <label><input type="radio" name="range" value="7"><span>7 days</span></label>
+                <label><input type="radio" name="range" value="30" checked><span>30 days</span></label>
+                <label><input type="radio" name="range" value="90"><span>90 days</span></label>
+                <label><input type="radio" name="range" value="custom" aria-controls="custom" aria-expanded="false"><span>Custom</span></label>
+              </fieldset>
+              <form class="custom" id="custom" hidden novalidate aria-label="Custom date range">
+                <div class="custom-fields">
+                  <div class="field">
+                    <label for="from">From</label>
+                    <input class="input" type="date" id="from" name="from" required aria-describedby="custom-msg">
+                  </div>
+                  <div class="field">
+                    <label for="to">To</label>
+                    <input class="input" type="date" id="to" name="to" required aria-describedby="custom-msg">
+                  </div>
+                </div>
+                <p class="help" id="custom-msg">Up to 180 days, ending on or before 15&nbsp;Dec 2026.</p>
+                <div class="row-actions">
+                  <button class="button button--quiet" type="button" data-custom-cancel>Cancel</button>
+                  <button class="button" type="submit">Apply range</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <p class="note" data-sample-note><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span><strong>Sample data.</strong> Quarry is a generated workspace, so every figure in Tallyline is illustrative until your own events arrive.</span></p>
+      </div>
+
+      <!-- ============ OVERVIEW ============ -->
+      <section data-view="overview" aria-labelledby="page-title">
+        <div data-ov-state hidden></div>
+        <div data-ov-body>
+
+          <div class="ov-top">
+          <section class="trend" aria-labelledby="trend-title">
+            <div class="trend-head">
+              <div class="readout">
+                <h2 id="trend-title">Daily active users</h2>
+                <div class="readout-line">
+                  <span class="ro-num" id="ro-num">5,301</span>
+                  <span class="ro-meta"><span id="ro-date">Tuesday, 15 December 2026</span><span id="ro-delta" class="muted"><span class="chg down"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span>&minus;0.7%</span> <span class="vs">vs Tuesday 8 December</span></span></span></span>
+                </div>
+              </div>
+            </div>
+            <div class="chart" id="chart">
+              <!-- static:chart --><svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><line class="base" x1="0" x2="1000" y1="300" y2="300" vector-effect="non-scaling-stroke"/><path class="line" d="M0.0 49.8L34.5 40.3L69.0 29.4L103.4 39.7L137.9 69.3L172.4 155.3L206.9 160.0L241.4 39.8L275.9 45.6L310.3 29.4L344.8 115.9L379.3 138.0L413.8 153.3L448.3 158.6L482.8 53.9L517.2 40.4L551.7 23.9L586.2 33.6L620.7 48.4L655.2 138.4L689.7 148.7L724.1 27.8L758.6 32.9L793.1 19.6L827.6 31.7L862.1 63.3L896.6 146.3L931.0 158.2L965.5 46.0L1000.0 34.9" vector-effect="non-scaling-stroke"/></svg><!-- /static:chart -->
+            </div>
+            <div class="vh" id="chart-help">Use the left and right arrow keys to move between days, Page Up and Page Down to move a week, Home and End for the first and last day.</div>
+            <div class="trend-foot">
+              <ul class="legend" id="legend">
+                <li><i aria-hidden="true"></i>This period</li>
+                <li data-prev-legend hidden><i class="prev" aria-hidden="true"></i><span id="prev-legend">Previous period</span></li>
+                <li data-wknd-legend><i class="wknd" aria-hidden="true"></i>Weekends</li>
+                <li data-tally-legend><svg class="tally-key" viewBox="0 0 16 12" aria-hidden="true"><path d="M3 1.5v9M6 1.5v9M9 1.5v9M12 1.5v9M1 9.5 14 2.5"/></svg>Each tally is a working week, Monday to Friday</li>
+              </ul>
+              <div class="trend-tools">
+                <label class="switch"><input type="checkbox" id="compare"><span class="track" aria-hidden="true"></span>Compare with previous period</label>
+                <button class="button button--quiet" type="button" id="daytable-btn" aria-expanded="false" aria-controls="daytable">Show as table</button>
+              </div>
+            </div>
+            <div class="daytable" id="daytable" role="region" aria-label="Daily active users as a table" tabindex="0" hidden></div>
+          </section>
+          <section class="ledger" aria-labelledby="ledger-title">
+            <div class="ledger-head">
+              <h2 class="subhead" id="ledger-title">This period</h2>
+              <p class="muted xsmall" id="ledger-sub">Changes against 17&nbsp;Oct – 15&nbsp;Nov 2026</p>
+            </div>
+            <dl class="kpis" id="kpis" aria-busy="false">
+            <div class="kpi" data-kpi="wau">
+              <dt>Weekly active users</dt>
+              <dd><span class="val">13,120</span><span class="chg up"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg><span>+3.0%</span></span><span class="def">Active in the 7 days to 15&nbsp;Dec, against the 7 before</span></dd>
+            </div>
+            <div class="kpi" data-kpi="activation">
+              <dt>Activation rate</dt>
+              <dd><span class="val">44.1<span class="unit">%</span></span><span class="chg up"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg><span>+0.4 pts</span></span><span class="def">Signups who created a first report within 7 days</span></dd>
+            </div>
+            <div class="kpi" data-kpi="retention">
+              <dt>4-week retention</dt>
+              <dd><span class="val">34.6<span class="unit">%</span></span><span class="chg flat"><svg class="icon" aria-hidden="true"><use href="#i-flat"/></svg><span>0.0 pts</span></span><span class="def">Signups still active 4 weeks after signing up (week 4 in Retention)</span></dd>
+            </div>
+            <div class="kpi" data-kpi="session">
+              <dt>Median session length</dt>
+              <dd><span class="val">7m 16s</span><span class="chg up"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg><span>+5s</span></span><span class="def">Median of daily medians</span></dd>
+            </div>
+          </dl>
+          </section>
+          </div>
+
+
+          <section class="events" aria-labelledby="ev-title" data-events-ov>
+            <div class="events-head">
+              <div class="titleblock">
+                <h2 id="ev-title">Top events</h2>
+                <p class="muted small" data-ev-sum>24 events, sorted by count</p>
+              </div>
+              <div class="filters">
+                <div class="field q">
+                  <label for="q-ov">Name contains</label>
+                  <input class="input" type="search" id="q-ov" data-q autocomplete="off" spellcheck="false">
+                </div>
+                <div class="field cat">
+                  <label for="cat-ov">Category</label>
+                  <select class="input" id="cat-ov" data-cat>
+                    <option value="">All</option>
+                    <option>Engagement</option><option>Activation</option><option>Collaboration</option><option>Revenue</option><option>Developer</option>
+                  </select>
+                </div>
+                <div class="field"><span class="label" aria-hidden="true">&nbsp;</span><button class="button button--quiet" type="button" data-export><svg class="icon" aria-hidden="true"><use href="#i-export"/></svg><span class="btn-text">Export CSV</span></button></div>
+              </div>
+            </div>
+            <div data-table><!-- static:events --><table class="tbl"><caption class="vh">Top events, 16 Nov to 15 Dec 2026</caption><thead><tr><th scope="col">Event</th><th scope="col" class="cat-col">Category</th><th scope="col">Count</th><th scope="col">Unique users</th><th scope="col">Change</th></tr></thead><tbody><tr><td><code>chart_<wbr>hovered</code></td><td class="cat-col">Engagement</td><td>1,115,662</td><td>13,937</td><td>+0.9%</td></tr><tr><td><code>filter_<wbr>applied</code></td><td class="cat-col">Engagement</td><td>677,704</td><td>12,563</td><td>+1.7%</td></tr><tr><td><code>dashboard_<wbr>viewed</code></td><td class="cat-col">Engagement</td><td>530,513</td><td>18,255</td><td>+3.3%</td></tr><tr><td><code>query_<wbr>run</code></td><td class="cat-col">Engagement</td><td>385,647</td><td>6,674</td><td>+3.6%</td></tr><tr><td><code>session_<wbr>started</code></td><td class="cat-col">Engagement</td><td>383,573</td><td>19,433</td><td>+2.8%</td></tr><tr><td><code>search_<wbr>performed</code></td><td class="cat-col">Engagement</td><td>162,357</td><td>9,422</td><td>+3.9%</td></tr><tr><td><code>notebook_<wbr>opened</code></td><td class="cat-col">Engagement</td><td>116,987</td><td>5,300</td><td>+4.0%</td></tr><tr><td><code>report_<wbr>created</code></td><td class="cat-col">Collaboration</td><td>57,612</td><td>6,085</td><td>+4.9%</td></tr></tbody></table><!-- /static:events --></div>
+            <div class="pager" data-pager></div>
+          </section>
+        </div>
+
+        <div class="preview">
+          <span class="small muted" id="pv-label">Preview state</span>
+          <div class="seg" role="radiogroup" aria-labelledby="pv-label">
+            <label><input type="radio" name="uistate" value="ready" checked><span>Data</span></label>
+            <label><input type="radio" name="uistate" value="loading"><span>Loading</span></label>
+            <label><input type="radio" name="uistate" value="empty"><span>Empty</span></label>
+            <label><input type="radio" name="uistate" value="error"><span>Error</span></label>
+          </div>
+          <p class="help">Also opens from the address: <code>?state=loading</code>, <code>empty</code> or <code>error</code>.</p>
+        </div>
+      </section>
+
+      <!-- ============ FUNNELS ============ -->
+      <section data-view="funnels" aria-labelledby="page-title" hidden>
+        <div class="view-body">
+          <div class="titleblock">
+            <h2 class="subhead">Signup to shared report</h2>
+            <p class="muted small">People who signed up in the range, and how far they got. Step 3 over step 1 is the activation rate.</p>
+          </div>
+          <ol class="funnel" id="funnel"></ol>
+        </div>
+      </section>
+
+      <!-- ============ RETENTION ============ -->
+      <section data-view="retention" aria-labelledby="page-title" hidden>
+        <div class="view-body">
+          <div class="titleblock">
+            <h2 class="subhead">Weekly signup cohorts</h2>
+            <p class="muted small">Share of each week’s signups active in each following week. Brighter cells kept a larger share of their cohort.</p>
+          </div>
+          <div class="cohort-wrap" role="region" aria-label="Cohort table" tabindex="0"><table class="cohort" id="cohort"></table></div>
+        </div>
+      </section>
+
+      <!-- ============ EVENTS ============ -->
+      <section data-view="events" aria-labelledby="page-title" hidden>
+        <section class="events" aria-labelledby="ev-all-title" data-events-all>
+          <div class="events-head">
+            <div class="titleblock">
+              <h2 id="ev-all-title">All events</h2>
+              <p class="muted small" data-ev-sum>24 events, sorted by count</p>
+            </div>
+            <div class="filters">
+              <div class="field q">
+                <label for="q-all">Name contains</label>
+                <input class="input" type="search" id="q-all" data-q autocomplete="off" spellcheck="false">
+              </div>
+              <div class="field cat">
+                <label for="cat-all">Category</label>
+                <select class="input" id="cat-all" data-cat>
+                  <option value="">All</option>
+                  <option>Engagement</option><option>Activation</option><option>Collaboration</option><option>Revenue</option><option>Developer</option>
+                </select>
+              </div>
+              <div class="field"><span class="label" aria-hidden="true">&nbsp;</span><button class="button button--quiet" type="button" data-export><svg class="icon" aria-hidden="true"><use href="#i-export"/></svg><span class="btn-text">Export CSV</span></button></div>
+            </div>
+          </div>
+          <div data-table></div>
+          <div class="pager" data-pager></div>
+        </section>
+      </section>
+
+      <!-- ============ SETTINGS ============ -->
+      <section data-view="settings" aria-labelledby="page-title" hidden>
+        <div class="view-body">
+          <form class="settings" id="settings-form" novalidate>
+            <div class="field">
+              <label for="s-name">Workspace name</label>
+              <input class="input" id="s-name" name="name" required maxlength="40" aria-describedby="s-name-help s-name-err">
+              <p class="help" id="s-name-help">Shown in the workspace switcher and on exports.</p>
+              <p class="error" id="s-name-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="s-tz">Report time zone</label>
+              <select class="input" id="s-tz" name="tz">
+                <option value="UTC">UTC</option>
+                <option value="London">Europe/London</option>
+                <option value="New York">America/New_York</option>
+                <option value="Los Angeles">America/Los_Angeles</option>
+                <option value="Singapore">Asia/Singapore</option>
+              </select>
+              <p class="help">Days start at midnight in this zone.</p>
+            </div>
+            <fieldset>
+              <legend>Weeks start on</legend>
+              <label class="radio"><input type="radio" name="week" value="Monday" checked>Monday</label>
+              <label class="radio"><input type="radio" name="week" value="Sunday">Sunday</label>
+            </fieldset>
+            <div class="field">
+              <label for="s-active">Count someone as active when they</label>
+              <select class="input" id="s-active" name="active">
+                <option>Fire any event</option>
+                <option>Start a session</option>
+                <option>View a dashboard</option>
+              </select>
+            </div>
+            <div><button class="button" type="submit">Save changes</button></div>
+            <p class="ok" id="s-ok" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <div class="vh" aria-live="polite" id="sr-status"></div>
+      <footer class="footer">
+        <p>Tallyline 4.2. Times in <span data-tz>UTC</span>; data through 15&nbsp;Dec 2026.</p>
+        <p>Keyboard: <kbd>/</kbd> filters events, arrow keys walk the chart.</p>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" data-hide></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -4,6 +4,8 @@
 
 <p align="center">A Claude Code skill that designs and builds websites that look made by a good human studio, not by AI.</p>
 
+<p align="center"><a href="https://berwinsingh.github.io/gildmark/">The register of pages it has built</a></p>
+
 ---
 
 Ask an AI model for a landing page and you get the same page every time: a purple gradient, an icon

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ines Okafor, wood-fired stoneware from Margate</title>
+  <meta name="description" content="Tea bowls, jugs and large serving platters, wood-fired by studio potter Ines Okafor in Margate. Open studio on the first Saturday of every month, 11–4.">
+  <meta name="theme-color" content="#25201B">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Spectral:wght@400&display=swap">
+  <link rel="preload" as="image" href="assets/work/tea-bowl-shigaraki-900.webp" imagesrcset="assets/work/tea-bowl-shigaraki-900.webp 900w, assets/work/tea-bowl-shigaraki-1161.webp 1161w" imagesizes="(min-width: 1024px) 40vw, 92vw" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head wrap">
+    <a class="wordmark" href="#top" aria-label="Ines Okafor, back to the top">Ines Okafor</a>
+    <nav class="site-nav" aria-label="Sections">
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-list">Menu</button>
+      <ul id="nav-list" class="nav-list">
+        <li><a href="#work">Current work</a></li>
+        <li><a href="#open-studio">Open studio</a></li>
+        <li><a href="#kiln-list">Kiln list</a></li>
+        <!-- NEEDS: the real online shop URL (sample address on the reserved .example domain, listed in comp.md) -->
+        <li><a href="https://shop.inesokafor.example/" data-sample>Shop</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO (index archetype): headline, the kiln-list signup in place, the pot on the plinth, the six pieces -->
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="hero-title">Tea bowls, jugs and platters, fired with wood</h1>
+
+      <div class="hero-text">
+        <p class="hero-deck">Stoneware by Ines&nbsp;Okafor, made in a Margate studio. Join the kiln list to hear when the next firing comes out.</p>
+
+        <!-- NEEDS: form endpoint (mailing-list provider). main.js shows the confirmation until it is wired. -->
+        <form class="kiln-form" id="kiln-list" method="post" action="#kiln-list">
+          <label for="email">Your email</label>
+          <div class="kiln-row">
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-help email-error">
+            <button class="button" type="submit">Join the kiln list</button>
+          </div>
+          <p class="help" id="email-help">The list is for kiln openings.</p>
+          <p class="error" id="email-error" role="alert" hidden></p>
+          <div class="kiln-done" id="kiln-done" hidden tabindex="-1">
+            <p class="kiln-done-head">You’re on the kiln list.</p>
+            <p>The next email comes when the kiln is opened.</p>
+          </div>
+        </form>
+
+        <p class="hero-next"><a class="text-link" href="#open-studio">Next open studio: <span class="nowrap" data-next-short>Saturday 2 January</span>, <span class="nowrap">11–4</span></a></p>
+      </div>
+
+      <div class="plinth" id="work">
+        <p class="visually-hidden" role="status" id="piece-status"></p>
+        <!-- SAMPLE: piece names, sizes and prices are sample listings; replace with Ines's real pieces.
+             The photographs are museum reference pictures, labelled under each pot. -->
+        <figure class="piece is-active" id="p-flashed" data-width-cm="11.2" data-pot-frac="0.922" data-sample>
+          <div class="piece-pic" data-moment>
+            <img src="assets/work/tea-bowl-shigaraki-900.webp" srcset="assets/work/tea-bowl-shigaraki-900.webp 900w, assets/work/tea-bowl-shigaraki-1161.webp 1161w" sizes="(min-width: 1024px) 40vw, 92vw" width="900" height="818" fetchpriority="high" alt="Reference photograph: a straight-sided tea bowl, unglazed, its clay flashed orange and brown by the fire, with flecks of melted ash.">
+          </div>
+          <figcaption>
+            <span class="piece-ref"><strong>Reference photograph, not Ines’s pot.</strong> Shigaraki ware tea bowl, Japan, 1600s (Cleveland Museum of Art, CC0).</span>
+            <span class="piece-name">Tea bowl, flame side</span>
+            <span class="piece-meta">Sample listing: <span class="num">11&nbsp;cm</span> across, <span class="num">£65</span></span>
+          </figcaption>
+        </figure>
+        <figure class="piece" id="p-wide" data-width-cm="18.4" data-pot-frac="0.927" data-sample>
+          <div class="piece-pic">
+            <img src="assets/work/tea-bowl-karatsu-600.webp" srcset="assets/work/tea-bowl-karatsu-600.webp 600w, assets/work/tea-bowl-karatsu-1200.webp 1200w" sizes="(min-width: 1024px) 40vw, 92vw" width="600" height="344" fetchpriority="low" alt="Reference photograph: a wide, shallow tea bowl on a narrow foot, with a thin, speckled glaze over pinkish clay.">
+          </div>
+          <figcaption>
+            <span class="piece-ref"><strong>Reference photograph, not Ines’s pot.</strong> Karatsu ware tea bowl, Japan, about 1600 (Cleveland Museum of Art, CC0).</span>
+            <span class="piece-name">Wide tea bowl</span>
+            <span class="piece-meta">Sample listing: <span class="num">18&nbsp;cm</span> across, <span class="num">£58</span></span>
+          </figcaption>
+        </figure>
+        <figure class="piece" id="p-pouring" data-width-cm="19.1" data-pot-frac="0.937" data-sample>
+          <div class="piece-pic">
+            <img src="assets/work/spouted-bowl-600.webp" srcset="assets/work/spouted-bowl-600.webp 600w, assets/work/spouted-bowl-1200.webp 1200w" sizes="(min-width: 1024px) 40vw, 92vw" width="600" height="430" fetchpriority="low" alt="Reference photograph: a deep grey-brown bowl with a short pouring lip on one side and loose iron brushwork on the wall.">
+          </div>
+          <figcaption>
+            <span class="piece-ref"><strong>Reference photograph, not Ines’s pot.</strong> Karatsu ware spouted bowl, Japan, late 1500s (Cleveland Museum of Art, CC0).</span>
+            <span class="piece-name">Pouring jug</span>
+            <span class="piece-meta">Sample listing: <span class="num">19&nbsp;cm</span> across the lip, <span class="num">£72</span></span>
+          </figcaption>
+        </figure>
+        <figure class="piece" id="p-jug" data-width-cm="31" data-pot-frac="0.93" data-sample>
+          <div class="piece-pic">
+            <img src="assets/work/jug-sueki-600.webp" srcset="assets/work/jug-sueki-600.webp 600w, assets/work/jug-sueki-1200.webp 1200w" sizes="(min-width: 1024px) 40vw, 92vw" width="600" height="506" fetchpriority="low" alt="Reference photograph: a squat, round stoneware jug with a short neck, its grey body combed with fine lines and dusted with pale ash glaze.">
+          </div>
+          <figcaption>
+            <span class="piece-ref"><strong>Reference photograph, not Ines’s pot.</strong> Sueki ware jug, Japan, 700s (Cleveland Museum of Art, CC0).</span>
+            <span class="piece-name">Ash-glazed jug</span>
+            <span class="piece-meta">Sample listing: <span class="num">31&nbsp;cm</span> across, <span class="num">£120</span></span>
+          </figcaption>
+        </figure>
+        <figure class="piece" id="p-platter" data-width-cm="45.4" data-pot-frac="0.933" data-sample>
+          <div class="piece-pic">
+            <img src="assets/work/plate-bizen-600.webp" srcset="assets/work/plate-bizen-600.webp 600w, assets/work/plate-bizen-1200.webp 1200w" sizes="(min-width: 1024px) 40vw, 92vw" width="600" height="591" fetchpriority="low" alt="Reference photograph: a large round platter seen from above, pale clay crossed by red-brown streaks where straw burned against it in the kiln.">
+          </div>
+          <figcaption>
+            <span class="piece-ref"><strong>Reference photograph, not Ines’s pot.</strong> Bizen ware plate with fire marks, Japan, late 1500s (Cleveland Museum of Art, CC0).</span>
+            <span class="piece-name">Large serving platter</span>
+            <span class="piece-meta">Sample listing: <span class="num">45&nbsp;cm</span> across, <span class="num">£240</span></span>
+          </figcaption>
+        </figure>
+        <figure class="piece" id="p-dish" data-width-cm="17" data-pot-frac="0.937" data-sample>
+          <div class="piece-pic">
+            <img src="assets/work/dish-shino-600.webp" srcset="assets/work/dish-shino-600.webp 600w, assets/work/dish-shino-1200.webp 1200w" sizes="(min-width: 1024px) 40vw, 92vw" width="600" height="603" fetchpriority="low" alt="Reference photograph: a squarish dish in thick, crackled white glaze, painted with a flowering plum in iron brown, its rim flashed orange.">
+          </div>
+          <figcaption>
+            <span class="piece-ref"><strong>Reference photograph, not Ines’s pot.</strong> Shino ware dish with plum trees, Japan, late 1500s (Cleveland Museum of Art, CC0).</span>
+            <span class="piece-name">Small square platter</span>
+            <span class="piece-meta">Sample listing: <span class="num">17&nbsp;cm</span> across, <span class="num">£70</span></span>
+          </figcaption>
+        </figure>
+        <!-- the scale rule: 10 cm at the scale of the photograph on the plinth; set by main.js -->
+        <div class="rule" aria-hidden="true" hidden>
+          <span class="rule-line"></span><span class="rule-end"></span><span class="rule-label">10&nbsp;cm</span>
+        </div>
+      </div>
+
+      <div class="index" role="group" aria-labelledby="index-title">
+        <h2 id="index-title" class="index-title">Current work <span class="index-title-note">(sample listings and prices)</span></h2>
+        <ol class="index-list" data-sample>
+          <li><a class="index-row" href="#p-flashed" aria-current="true"><span class="index-name">Tea bowl, flame side</span><span class="index-price num">£65</span></a></li>
+          <li><a class="index-row" href="#p-wide"><span class="index-name">Wide tea bowl</span><span class="index-price num">£58</span></a></li>
+          <li><a class="index-row" href="#p-pouring"><span class="index-name">Pouring jug</span><span class="index-price num">£72</span></a></li>
+          <li><a class="index-row" href="#p-jug"><span class="index-name">Ash-glazed jug</span><span class="index-price num">£120</span></a></li>
+          <li><a class="index-row" href="#p-platter"><span class="index-name">Large serving platter</span><span class="index-price num">£240</span></a></li>
+          <li><a class="index-row" href="#p-dish"><span class="index-name">Small square platter</span><span class="index-price num">£70</span></a></li>
+        </ol>
+        <p class="index-note">Pick a pot to see it on the plinth with a 10&nbsp;cm rule for scale. Pictured for now: historic pots from the Cleveland Museum of Art, until Ines’s own photographs are in.</p>
+      </div>
+    </section>
+
+    <!-- PLACE: full-bleed Margate, then a narrow column -->
+    <section class="place" aria-labelledby="place-title">
+      <figure class="place-pic">
+        <img src="assets/place/turner-margate-1200.webp" srcset="assets/place/turner-margate-1200.webp 1200w, assets/place/turner-margate-2400.webp 2400w" sizes="100vw" width="1200" height="542" loading="lazy" alt="Turner’s watercolour of Margate seen from the sea: white chalk cliffs and the town in hazy light, a ship in the bay and fishermen hauling nets in the surf.">
+        <figcaption class="wrap">J. M. W. Turner, <i>Margate</i>, about 1822. Yale Center for British Art, Paul Mellon Collection, public domain.</figcaption>
+      </figure>
+      <div class="wrap place-text">
+        <h2 id="place-title">Made in Margate, finished by fire</h2>
+        <!-- SAMPLE: intro prose in the site's voice; Ines to rewrite in her own words -->
+        <div class="place-body" data-sample>
+          <p>Ines Okafor makes wood-fired stoneware in a studio in Margate, the town Turner painted from the sea.</p>
+          <p>A wood kiln marks every pot in its own way. Ash lands and melts into a glaze where it falls, and the flame leaves orange where it passes, so no two pots from one firing come out alike.</p>
+          <p>She makes tea bowls, jugs and large platters for serving.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPEN STUDIO: the ground flips to ash white; the next date is the biggest type on the page -->
+    <section class="studio" id="open-studio" aria-labelledby="studio-title">
+      <div class="wrap studio-grid">
+        <div class="studio-head">
+          <h2 id="studio-title">Open studio</h2>
+          <p class="studio-rule" data-source="user">The first Saturday of every month, <span class="nowrap">11–4</span>.</p>
+          <!-- NEEDS: the studio's street address -->
+          <p class="studio-where">The studio is in Margate.</p>
+        </div>
+        <div class="studio-next">
+          <p class="studio-next-label">Next open day</p>
+          <p class="studio-date" id="next-date"><span class="studio-date-day">Saturday</span> <span class="studio-date-num">2 January</span></p>
+          <p class="studio-then" id="then-dates">Then 6&nbsp;February, 6&nbsp;March and 3&nbsp;April.</p>
+          <div class="studio-actions">
+            <button class="button button--ink" type="button" id="add-calendar">Add the next open day to your calendar</button>
+            <p class="studio-status" id="calendar-status" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ELSEWHERE: the shop and Instagram -->
+    <section class="elsewhere section wrap" aria-labelledby="elsewhere-title">
+      <h2 id="elsewhere-title" class="elsewhere-title">Buy a pot, or follow the kiln</h2>
+      <ul class="elsewhere-list">
+        <li>
+          <!-- NEEDS: the real online shop URL -->
+          <a class="big-link" href="https://shop.inesokafor.example/" data-sample>The online shop</a>
+          <p>Ines’s pots for sale.</p>
+        </li>
+        <li>
+          <!-- NEEDS: the real Instagram handle -->
+          <a class="big-link" href="https://inesokafor.example/instagram" data-sample>Instagram</a>
+          <p>The studio’s Instagram.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div>
+        <p class="foot-name">Ines Okafor</p>
+        <p>Wood-fired stoneware, Margate.</p>
+        <p>Open studio on the first Saturday of every month, 11–4.</p>
+      </div>
+      <ul class="foot-links">
+        <li><a href="#work">Current work</a></li>
+        <li><a href="#open-studio">Open studio</a></li>
+        <li><a href="#kiln-list">Kiln list</a></li>
+        <li><a href="https://shop.inesokafor.example/" data-sample>Online shop</a></li>
+        <li><a href="https://inesokafor.example/instagram" data-sample>Instagram</a></li>
+      </ul>
+      <div class="credits">
+        <p class="credits-head">Pictures</p>
+        <p>The pots pictured are historic Japanese wood-fired and stoneware pieces, shown for reference. Photographs from the Cleveland Museum of Art Open Access collection, released under CC0, background removed and recoloured for this page:
+          <a href="https://clevelandart.org/art/1976.25">Tea bowl, Shigaraki ware (1976.25)</a>,
+          <a href="https://clevelandart.org/art/1983.158">Tea bowl, Karatsu ware (1983.158)</a>,
+          <a href="https://clevelandart.org/art/1983.7">Spouted bowl, Karatsu ware (1983.7)</a>,
+          <a href="https://clevelandart.org/art/1999.121">Jug, Sueki ware (1999.121)</a>,
+          <a href="https://clevelandart.org/art/1983.8">Plate, Bizen ware (1983.8)</a>,
+          <a href="https://clevelandart.org/art/1967.38">Dish with plum trees, Shino ware (1967.38)</a>.
+        </p>
+        <p>J. M. W. Turner, <i>Margate</i>, about 1822, watercolour. <a href="https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner_-_Margate_-_Google_Art_Project.jpg">Yale Center for British Art, Paul Mellon Collection</a>, public domain, cropped.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

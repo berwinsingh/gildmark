@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tides of Paper: Japanese woodblock prints of the sea, 1830–1860 · The Harbour Gallery, Plymouth</title>
+  <meta name="description" content="Hokusai, Hiroshige and Kuniyoshi at sea: Japanese woodblock prints from 1830 to 1860 at The Harbour Gallery, Plymouth, 14 March to 6 September.">
+  <meta name="theme-color" content="#DCE4E4">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2313202F'/%3E%3Crect x='12' y='4' width='8' height='24' fill='%23A3341E'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      d.classList.add("js");
+      try { t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("tp-theme"); } catch (e) {}
+      if (t !== "day" && t !== "night") t = matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day";
+      d.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
+  <style>
+    /* Picks: Bero blue (B, assumed) | Shippori Mincho B1 600 / Zen Kaku Gothic New 400,500 | steps -1..6 |
+       day bg #DCE4E4 surface #CDD8D9 ink #13202F muted #44525E line #9FB0B5 accent #A3341E accent-ink #FFF8F0 |
+       night bg #0E1A28 surface #162637 ink #E8E3D6 muted #9DA9B4 line #34475C accent #EE7B5E accent-ink #0E1A28 |
+       radius 0 | 4px spacing scale | big contrast: direction (vertical date cartouche) | hero: poster |
+       moment: state-change, the Great Wave laid block by block | scroll: lenis 1.3.30 | theme: both */
+    :root {
+      color-scheme: light;
+      --day-bg: #DCE4E4; --day-surface: #CDD8D9; --day-ink: #13202F; --day-muted: #44525E;
+      --day-line: #9FB0B5; --day-accent: #A3341E; --day-accent-ink: #FFF8F0;
+      --night-bg: #0E1A28; --night-surface: #162637; --night-ink: #E8E3D6; --night-muted: #9DA9B4;
+      --night-line: #34475C; --night-accent: #EE7B5E; --night-accent-ink: #0E1A28;
+
+      --bg: var(--day-bg); --surface: var(--day-surface); --ink: var(--day-ink); --muted: var(--day-muted);
+      --line: var(--day-line); --accent: var(--day-accent); --accent-ink: var(--day-accent-ink);
+      --danger: #9E2A1B; --success: #2F5D3A;
+      --shade: rgb(10 18 28 / 0.42);
+
+      --font-display: "Shippori Mincho B1", "Yu Mincho", Georgia, serif;
+      --font-body: "Zen Kaku Gothic New", "Segoe UI", system-ui, sans-serif;
+      --step--1: clamp(0.83rem, 0.80rem + 0.15vw, 0.94rem);
+      --step-0: clamp(1.00rem, 0.96rem + 0.20vw, 1.13rem);
+      --step-1: clamp(1.20rem, 1.12rem + 0.40vw, 1.50rem);
+      --step-2: clamp(1.44rem, 1.29rem + 0.75vw, 2.00rem);
+      --step-3: clamp(1.73rem, 1.45rem + 1.40vw, 2.66rem);
+      --step-4: clamp(2.07rem, 1.60rem + 2.35vw, 3.55rem);
+      --step-5: clamp(2.49rem, 1.70rem + 3.95vw, 4.74rem);
+      --step-6: clamp(2.99rem, 1.70rem + 6.40vw, 6.00rem);
+
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.5rem;
+      --space-6: 2rem; --space-7: 3rem; --space-8: 4rem; --space-9: 6rem; --space-10: 8rem;
+      --section: clamp(4rem, 3rem + 5vw, 9rem);
+      --gutter: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+      --max: 76rem;
+      --radius: 0;
+
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --dur-press: 120ms; --dur-micro: 160ms; --dur-ui: 240ms; --dur-panel: 320ms; --dur-moment: 900ms;
+    }
+    :root[data-theme="night"] {
+      color-scheme: dark;
+      --bg: var(--night-bg); --surface: var(--night-surface); --ink: var(--night-ink); --muted: var(--night-muted);
+      --line: var(--night-line); --accent: var(--night-accent); --accent-ink: var(--night-accent-ink);
+      --danger: #F08C78; --success: #9CCB9F;
+      --shade: rgb(0 0 0 / 0.6);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        color-scheme: dark;
+        --bg: var(--night-bg); --surface: var(--night-surface); --ink: var(--night-ink); --muted: var(--night-muted);
+        --line: var(--night-line); --accent: var(--night-accent); --accent-ink: var(--night-accent-ink);
+      }
+    }
+    /* The signature section always takes the other ground: night by day, paper by night. */
+    .flip {
+      --bg: var(--night-bg); --surface: var(--night-surface); --ink: var(--night-ink); --muted: var(--night-muted);
+      --line: var(--night-line); --accent: var(--night-accent); --accent-ink: var(--night-accent-ink);
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) .flip {
+        --bg: var(--day-bg); --surface: var(--day-surface); --ink: var(--day-ink); --muted: var(--day-muted);
+        --line: var(--day-line); --accent: var(--day-accent); --accent-ink: var(--day-accent-ink);
+        color-scheme: light;
+      }
+    }
+    :root[data-theme="night"] .flip {
+      --bg: var(--day-bg); --surface: var(--day-surface); --ink: var(--day-ink); --muted: var(--day-muted);
+      --line: var(--day-line); --accent: var(--day-accent); --accent-ink: var(--day-accent-ink);
+      color-scheme: light;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font-body); font-size: var(--step-0); line-height: 1.65;
+      text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+      transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out);
+    }
+    img, svg { display: block; max-width: 100%; height: auto; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+    p { margin: 0; text-wrap: pretty; max-width: 65ch; }
+    a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .nowrap { white-space: nowrap; }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    .skip { position: absolute; left: var(--space-4); top: -4rem; min-height: 44px; display: inline-flex; align-items: center; padding: var(--space-2) var(--space-4); background: var(--ink); color: var(--bg); z-index: 10; }
+    .skip:focus { top: var(--space-4); }
+
+    .wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+    .section { padding-block: var(--section); }
+    .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+      min-height: 48px; padding: var(--space-3) var(--space-5);
+      background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent);
+      border-radius: var(--radius); font: 500 var(--step-0)/1 var(--font-body); text-decoration: none; cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-press) var(--ease-out);
+    }
+    .button:active { transform: scale(0.97); }
+    .button[disabled] { opacity: 0.6; cursor: progress; }
+    .quiet {
+      display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: var(--space-2) var(--space-3);
+      background: transparent; color: var(--ink); border: 1px solid var(--muted); border-radius: var(--radius);
+      font: 500 var(--step--1)/1 var(--font-body); cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-press) var(--ease-out);
+    }
+    .quiet:active { transform: scale(0.97); }
+    .quiet svg { width: 18px; height: 18px; }
+    .textlink { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--line); }
+    @media (hover: hover) and (pointer: fine) {
+      .button:hover { background: color-mix(in oklab, var(--accent) 86%, var(--ink)); }
+      .quiet:hover { background: var(--surface); border-color: var(--ink); }
+      .textlink:hover, .nav a:hover { text-decoration-color: currentColor; }
+      .qty button:hover { background: var(--surface); }
+      .site-foot a:hover { text-decoration-thickness: 2px; }
+    }
+
+    /* Header */
+    .site-head { display: flex; align-items: center; gap: var(--space-5); padding-block: var(--space-4); position: relative; }
+    .logo { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-display); font-weight: 600; font-size: var(--step-1); line-height: 1.1; text-decoration: none; margin-right: auto; }
+    .head-book { background: transparent; color: var(--ink); border-color: var(--accent); }
+    @media (hover: hover) and (pointer: fine) { .head-book:hover { background: var(--accent); color: var(--accent-ink); } }
+    .nav ul { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; }
+    .nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.3em; transition: text-decoration-color var(--dur-micro) var(--ease-out); }
+    .menu-btn, .theme-btn { display: none; }
+    .js .theme-btn { display: inline-flex; }
+    .theme-btn[aria-pressed="true"] { background: var(--surface); }
+    .theme-btn[aria-pressed="true"] .moon { fill: currentColor; }
+    @media (max-width: 900px) {
+      .js .menu-btn { display: inline-flex; order: 3; }
+      .theme-btn { order: 2; }
+      .head-book { display: none; }
+      .site-head { gap: var(--space-3); }
+      html:not(.js) .site-head { flex-wrap: wrap; }
+      html:not(.js) .nav { flex-basis: 100%; }
+      .nav ul { flex-wrap: wrap; column-gap: var(--space-4); }
+      .js .nav { display: none; position: absolute; inset: 100% 0 auto 0; background: var(--bg); border-block: 1px solid var(--line); z-index: 5; }
+      .js .nav.is-open { display: block; }
+      .js .nav ul { flex-direction: column; gap: 0; padding-block: var(--space-2); }
+      .js .nav a { min-height: 48px; width: 100%; font-size: var(--step-1); font-family: var(--font-display); }
+      .theme-btn .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .theme-btn { min-width: 44px; justify-content: center; }
+    }
+
+    @media (max-width: 380px) { .logo { font-size: var(--step-0); } .site-head { gap: var(--space-2); } }
+
+    /* Hero: a poster. Title top left, the print standing in the middle, the dates hanging beside it, the action low right. */
+    .hero {
+      display: grid; align-items: stretch;
+      grid-template-columns: minmax(0, 1.25fr) auto auto minmax(0, 0.8fr);
+      column-gap: var(--space-6);
+      padding-block: var(--space-6) var(--space-9);
+      align-content: start;
+    }
+    .hero-title { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-6); padding-top: var(--space-4); }
+    .hero h1 { font-size: var(--step-6); line-height: 0.98; letter-spacing: -0.015em; }
+    .hero .deck { font-size: var(--step-1); line-height: 1.4; max-width: 18ch; }
+    .hero-print { margin: 0; align-self: start; position: relative; }
+    .hero-print figcaption { position: absolute; top: 100%; left: 0; }
+    .print-stack { display: grid; height: min(calc(100svh - 14rem), 40rem); aspect-ratio: 1226 / 1800; box-shadow: 0 1px 2px var(--shade), 0 24px 40px -28px var(--shade); }
+    .print-stack img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; transition: opacity var(--dur-panel) var(--ease-out); }
+    .print-stack .night { opacity: 0; }
+    :root[data-theme="night"] .print-stack .night { opacity: 1; }
+    .hero-print figcaption, .cap { margin-top: var(--space-3); font-size: var(--step--1); color: var(--muted); line-height: 1.5; max-width: 34ch; }
+    .night-only { display: none; }
+    :root[data-theme="night"] .night-only { display: inline; }
+    :root[data-theme="night"] .day-only { display: none; }
+    :root[data-theme="night"] .slip { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+    .slip {
+      align-self: start; writing-mode: vertical-rl; margin: 0;
+      background: var(--ink); color: var(--bg); padding: var(--space-5) var(--space-3);
+      font-family: var(--font-display); font-weight: 600; font-size: var(--step-3); line-height: 1; letter-spacing: 0.01em;
+      max-width: none; white-space: nowrap;
+    }
+    .hero-act { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding-top: var(--space-4); }
+    .hero-act .venue { margin-bottom: auto; font-family: var(--font-display); font-size: var(--step-1); line-height: 1.3; }
+    @media (max-width: 1150px) {
+      .hero { grid-template-columns: auto auto minmax(0, 1fr); column-gap: var(--space-4); grid-template-areas: "title title title" "print slip act"; row-gap: var(--space-6); padding-top: var(--space-4); padding-bottom: var(--space-8); }
+      .hero h1 { font-size: var(--step-6); }
+      .hero-title { grid-area: title; padding-top: 0; gap: var(--space-5); }
+      .hero-print figcaption { position: static; }
+      .hero-act { justify-content: flex-end; }
+      .hero-act .venue { margin-bottom: var(--space-2); }
+      .hero-print { grid-area: print; }
+      .slip { grid-area: slip; }
+      .hero-act { grid-area: act; padding-top: 0; padding-left: var(--space-4); }
+      .hero-print { width: min(60vw, 20rem, calc((100svh - 25rem) * 0.68)); }
+      .slip { font-size: var(--step-2); padding: var(--space-4) var(--space-3); }
+      .print-stack { height: auto; width: 100%; }
+      .hero .deck { max-width: 24ch; }
+    }
+    @media (max-width: 600px) {
+      .hero { row-gap: var(--space-5); grid-template-areas: "title title title" "act act act" "print slip ."; }
+      .hero-act { padding-left: 0; justify-content: flex-start; }
+      .hero-act .venue { margin-bottom: var(--space-2); }
+      .hero-print { width: min(56vw, 22rem); }
+      .hero-print figcaption { max-width: 28ch; }
+      .slip { font-size: var(--step-2); padding: var(--space-4) var(--space-2); }
+      .hero-act { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: var(--space-5); }
+      .hero-act .venue { flex-basis: 100%; }
+    }
+
+    /* The idea */
+    .idea { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: var(--space-6); }
+    .idea h2 { grid-column: 3 / span 7; font-size: var(--step-4); }
+    .idea .body { grid-column: 3 / span 6; display: grid; gap: var(--space-4); font-size: var(--step-1); line-height: 1.55; }
+    .idea .margin { grid-column: 10 / span 3; align-self: start; padding-top: var(--space-2); border-top: 1px solid var(--line); font-size: var(--step--1); color: var(--muted); }
+    .idea .margin b { color: var(--ink); font-weight: 500; }
+    @media (max-width: 900px) {
+      .idea h2, .idea .body { grid-column: 1 / -1; }
+      .idea .margin { grid-column: 1 / span 8; }
+    }
+    @media (max-width: 560px) { .idea .margin { grid-column: 1 / -1; } }
+
+    /* Signature: one print, block by block */
+    .blocks { background: var(--bg); color: var(--ink); }
+    .blocks .grid { row-gap: var(--space-7); align-items: end; }
+    .blocks h2 { grid-column: 1 / span 6; font-size: var(--step-5); }
+    .blocks .lede { grid-column: 8 / span 5; font-size: var(--step-1); line-height: 1.5; }
+    .stage-fig { grid-column: 1 / span 9; margin: 0; align-self: start; }
+    .stage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); position: relative; }
+    .stage img { width: 100%; height: auto; aspect-ratio: 1800 / 1210; }
+    .js .stage { grid-template-columns: 1fr; overflow: clip; }
+    .js .stage img { grid-area: 1 / 1; }
+    .js .stage .layer { clip-path: inset(0 100% 0 0); }
+    .js .stage .layer.is-laid { clip-path: inset(0 0 0 0); }
+    .baren { display: none; }
+    .js .baren { display: block; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--accent); opacity: 0; pointer-events: none; }
+    .pull-col { grid-column: 10 / span 3; align-self: start; }
+    .pulls { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); counter-reset: pull; }
+    .pulls li { counter-increment: pull; border-top: 1px solid var(--line); padding-top: var(--space-3); padding-bottom: var(--space-3); }
+    .pulls h3 { font-size: var(--step-1); }
+    .pulls h3::before { content: counter(pull) " "; color: var(--muted); }
+    .js .pulls h3::before { content: none; }
+    .pull-btn {
+      display: flex; align-items: baseline; gap: var(--space-3); width: 100%; min-height: 48px; padding: var(--space-2) 0;
+      background: none; border: 0; color: var(--muted); font: inherit; text-align: left; cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), transform var(--dur-press) var(--ease-out);
+    }
+    .pull-btn .n { font-family: var(--font-body); font-size: var(--step--1); font-variant-numeric: tabular-nums; }
+    .pull-btn[aria-pressed="true"] { color: var(--ink); }
+    .pull-btn[aria-pressed="true"] .n { color: var(--accent); }
+    .pull-btn:active { transform: translateX(2px); }
+    .pulls p { font-size: var(--step--1); color: var(--muted); }
+    .pull-next { margin-top: var(--space-4); }
+    @media (hover: hover) and (pointer: fine) { .pull-btn:hover { color: var(--ink); } }
+    .stage-fig .cap { max-width: 60ch; }
+    @media (max-width: 600px) {
+      .tide p:not(.year), .pulls p, .stub p { font-size: var(--step-0); }
+    }
+    @media (max-width: 900px) {
+      .pull-col { display: flex; flex-direction: column; }
+      .pull-next { order: -1; margin: 0 0 var(--space-5); align-self: flex-start; }
+      .blocks h2, .blocks .lede, .stage-fig, .pull-col { grid-column: 1 / -1; }
+      .blocks .grid { row-gap: var(--space-5); }
+    }
+
+    /* Six prints */
+    .works-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-5); margin-bottom: var(--space-8); }
+    .works-head h2 { grid-column: 1 / -1; font-size: var(--step-5); line-height: 1.08; }
+    .works-head p { grid-column: 1 / span 5; color: var(--muted); }
+    .works { list-style: none; margin: 0; padding: 0; row-gap: var(--space-9); align-items: start; }
+    .work { margin: 0; }
+    .work:nth-child(1) { grid-column: 1 / span 7; }
+    .work:nth-child(2) { grid-column: 9 / span 4; margin-top: var(--space-10); }
+    .work:nth-child(3) { grid-column: 1 / span 7; }
+    .work:nth-child(4) { grid-column: 9 / span 4; margin-top: var(--space-9); }
+    .work:nth-child(5) { grid-column: 1 / span 8; }
+    .work:nth-child(6) { grid-column: 9 / span 4; margin-top: var(--space-10); }
+    .work-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; overflow: clip; }
+    .work-open img { width: 100%; height: auto; transition: transform var(--dur-panel) var(--ease-out); }
+    @media (hover: hover) and (pointer: fine) { .work-open:hover img { transform: scale(1.02); } }
+    .work-cap { margin-top: var(--space-5); display: grid; gap: var(--space-1); }
+    .work h3 { font-size: var(--step-1); line-height: 1.25; }
+    .work .by { font-weight: 500; }
+    .work .note { margin-top: var(--space-2); color: var(--ink); max-width: 46ch; }
+    .work .credit { font-size: var(--step--1); color: var(--muted); }
+    @media (max-width: 760px) {
+      .works-head h2, .works-head p { grid-column: 1 / -1; }
+      .works-head { row-gap: var(--space-3); margin-bottom: var(--space-7); }
+      .works { row-gap: var(--space-8); }
+      .work:nth-child(n) { grid-column: 1 / -1; margin-top: 0; }
+      .work:nth-child(2), .work:nth-child(4), .work:nth-child(6) { grid-column: 2 / span 10; }
+    }
+
+    /* Timeline under the triptych */
+    .band { margin: 0; }
+    .band img { width: 100%; height: auto; }
+    .band figcaption { margin-top: var(--space-3); font-size: var(--step--1); color: var(--muted); }
+    .period { padding-top: var(--section); }
+    .period h2 { font-size: var(--step-5); margin-bottom: var(--space-7); max-width: 16ch; }
+    .scale { position: relative; height: var(--space-9); margin-bottom: var(--space-6); border-bottom: 1px solid var(--ink); }
+    .scale .end { position: absolute; left: 0; top: calc(100% + var(--space-2)); font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; }
+    .scale .end-r { left: auto; right: 0; }
+    .scale .tick { position: absolute; bottom: 0; left: var(--x); width: 1px; height: var(--space-5); background: var(--ink); }
+    .scale .tick::after { content: ""; position: absolute; bottom: -6px; left: -5px; width: 11px; height: 11px; background: var(--accent); transform: rotate(45deg); }
+    .scale .tick b { position: absolute; bottom: calc(100% + var(--space-2)); left: 0; font-weight: 500; font-size: var(--step--1); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .tide { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--space-5); }
+    .tide li { position: relative; padding-top: var(--space-4); border-top: 1px solid var(--line); }
+    .tide .year { font-family: var(--font-display); font-weight: 600; font-size: var(--step-3); line-height: 1; font-variant-numeric: lining-nums; white-space: nowrap; }
+    .tide p:not(.year) { margin-top: var(--space-3); font-size: var(--step--1); line-height: 1.55; }
+    @media (max-width: 1000px) { .tide { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-7); } }
+    @media (max-width: 600px) {
+      .tide { grid-template-columns: 1fr; row-gap: 0; }
+      .tide li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: var(--space-4); padding-block: var(--space-4); }
+      .scale { display: none; }
+      .tide .year { font-size: var(--step-2); }
+      .tide p:not(.year) { margin-top: 0; }
+    }
+
+    /* Visit: the ticket as the object */
+    .visit h2 { font-size: var(--step-5); }
+    .visit .lede { margin-top: var(--space-4); font-size: var(--step-1); }
+    .ticket { margin-top: var(--space-8); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); background: var(--surface); position: relative; }
+    .stub { padding: var(--space-7) var(--space-6); border-right: 2px dashed var(--line); display: grid; align-content: space-between; gap: var(--space-7); }
+    .stub-art { width: min(100%, 10rem); height: auto; }
+    .stub .title { margin-bottom: var(--space-5); color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: var(--step-4); line-height: 1; }
+    .stub p { font-size: var(--step--1); color: var(--muted); }
+    .stub .when { margin-bottom: var(--space-3); font-family: var(--font-display); font-weight: 600; font-size: var(--step-2); line-height: 1.2; color: var(--ink); }
+    .t-body { padding: var(--space-7) var(--space-6); display: grid; gap: var(--space-6); }
+    fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+    legend { padding: 0; font-weight: 500; margin-bottom: var(--space-3); }
+    .prices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
+    .price { display: grid; gap: var(--space-2); align-content: start; }
+    .price .amt { font-family: var(--font-display); font-weight: 600; font-size: var(--step-4); line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+    .price .who { font-size: var(--step--1); color: var(--muted); }
+    .qty { display: inline-grid; grid-template-columns: 44px 3rem 44px; align-items: center; border: 1px solid var(--muted); background: var(--bg); width: max-content; }
+    .qty button { height: 44px; border: 0; background: none; color: var(--ink); font: 500 var(--step-1)/1 var(--font-body); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
+    .qty button:active { background: var(--surface); }
+    .qty button:disabled { color: var(--muted); cursor: default; }
+    .qty input { width: 100%; height: 44px; border: 0; border-inline: 1px solid var(--muted); background: none; color: var(--ink); text-align: center; font: 500 var(--step-0)/1 var(--font-body); font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
+    .qty input::-webkit-inner-spin-button, .qty input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--space-5); }
+    .field { display: grid; gap: var(--space-2); align-content: start; }
+    .field label { font-weight: 500; }
+    .field input { min-height: 48px; padding: var(--space-2) var(--space-3); border: 1px solid var(--muted); border-radius: var(--radius); background: var(--bg); color: var(--ink); font: var(--step-0)/1.3 var(--font-body); }
+    .field input:focus-visible, .qty input:focus-visible { outline-offset: 0; }
+    .field input[aria-invalid="true"] { border-color: var(--danger); }
+    .hint { font-size: var(--step--1); color: var(--muted); }
+    .error { font-size: var(--step--1); color: var(--danger); font-weight: 500; }
+    .error:empty { display: none; }
+    .t-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5); padding-top: var(--space-5); border-top: 1px solid var(--line); }
+    .total { font-family: var(--font-display); font-weight: 600; font-size: var(--step-3); line-height: 1; font-variant-numeric: tabular-nums; }
+    .total small { display: block; font-family: var(--font-body); font-weight: 400; font-size: var(--step--1); color: var(--muted); margin-bottom: var(--space-2); }
+    .done { display: none; padding: var(--space-7) var(--space-6); align-content: start; gap: var(--space-4); }
+    .ticket.is-done .t-body { display: none; }
+    .ticket.is-done .done { display: grid; }
+    .done h3 { font-size: var(--step-3); }
+    .done:focus { outline: none; }
+    .done:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+    @media (max-width: 1000px) { .prices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 800px) {
+      .ticket { grid-template-columns: 1fr; }
+      .stub { border-right: 0; border-bottom: 2px dashed var(--line); padding: var(--space-6) var(--space-5); gap: var(--space-5); }
+      .t-body, .done { padding: var(--space-6) var(--space-5); }
+      .fields { grid-template-columns: 1fr; }
+    }
+
+    .visit-info { margin-top: var(--space-9); row-gap: var(--space-8); }
+    .hours { grid-column: 1 / span 7; }
+    .access { grid-column: 9 / span 4; }
+    .visit-info h3 { font-size: var(--step-2); margin-bottom: var(--space-5); }
+    .week { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+    .week li { padding: var(--space-3) var(--space-2) var(--space-3) 0; display: grid; gap: var(--space-1); align-content: start; position: relative; }
+    .week .d { font-family: var(--font-display); font-weight: 600; font-size: var(--step-1); }
+    .week .h { font-size: var(--step--1); font-variant-numeric: tabular-nums; line-height: 1.4; }
+    .week .closed .h, .week .closed .d { color: var(--muted); }
+    .week .today::before { content: ""; position: absolute; top: -3px; left: 0; right: var(--space-2); height: 5px; background: var(--accent); }
+    .week .t { font-size: var(--step--1); color: var(--accent); font-weight: 500; }
+    .access ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); }
+    .access li { padding-left: var(--space-5); position: relative; }
+    .access li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 8px; height: 1px; background: var(--ink); }
+    @media (max-width: 900px) { .hours, .access { grid-column: 1 / -1; } }
+    @media (max-width: 520px) {
+      .week { grid-template-columns: 1fr; }
+      .week li { grid-template-columns: 4rem 1fr auto; align-items: baseline; border-bottom: 1px solid var(--line); padding: var(--space-3) 0; }
+      .week .today::before { top: 0; bottom: 0; left: -0.75rem; right: auto; width: 4px; height: auto; }
+    }
+
+    /* Viewer */
+    .viewer { width: min(100% - 2 * var(--space-4), 80rem); max-height: calc(100svh - 2 * var(--space-4)); padding: 0; border: 0; background: var(--bg); color: var(--ink); overflow: auto; }
+    .viewer::backdrop { background: color-mix(in oklab, var(--night-bg) 82%, transparent); }
+    .viewer[open] { opacity: 1; transform: none; transition: opacity var(--dur-panel) var(--ease-out), transform var(--dur-panel) var(--ease-out); }
+    @starting-style { .viewer[open] { opacity: 0; transform: scale(0.96); } }
+    .viewer-in { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(16rem, 1fr); }
+    .viewer-img { background: var(--surface); display: grid; place-items: center; padding: var(--space-6); min-height: 0; }
+    .viewer-img img { max-height: calc(100svh - 8rem); width: auto; max-width: 100%; object-fit: contain; }
+    .viewer-text { padding: var(--space-7) var(--space-6) var(--space-6); display: grid; align-content: start; gap: var(--space-3); }
+    .viewer-text h2 { font-size: var(--step-2); line-height: 1.2; padding-right: var(--space-7); }
+    .viewer-text .by { font-weight: 500; }
+    .viewer-text dl { margin: var(--space-4) 0 0; display: grid; gap: var(--space-2); font-size: var(--step--1); }
+    .viewer-text dt { color: var(--muted); }
+    .viewer-text dd { margin: 0 0 var(--space-2); }
+    .viewer-nav { display: flex; gap: var(--space-2); margin-top: var(--space-5); }
+    .viewer-close { position: sticky; top: var(--space-3); z-index: 1; display: flex; width: max-content; margin: var(--space-3) var(--space-3) calc(-44px - var(--space-3)) auto; background: var(--bg); }
+    .viewer-img img { transition: opacity var(--dur-ui) var(--ease-out); }
+    .viewer-img.is-loading img { opacity: 0.35; }
+    @media (max-width: 800px) {
+      .viewer-in { grid-template-columns: 1fr; }
+      .viewer-img { padding: var(--space-4); }
+      .viewer-img img { max-height: 60svh; }
+      .viewer-text { padding: var(--space-5); }
+    }
+
+    /* Footer */
+    .site-foot { border-top: 1px solid var(--line); padding-block: var(--space-8) var(--space-7); row-gap: var(--space-7); font-size: var(--step--1); }
+    .site-foot .name { grid-column: 1 / span 4; }
+    .site-foot .name b { display: block; font-family: var(--font-display); font-weight: 600; font-size: var(--step-2); line-height: 1.1; margin-bottom: var(--space-3); }
+    .site-foot .links { grid-column: 5 / span 2; list-style: none; margin: 0; padding: 0; }
+    .site-foot .links a { display: inline-flex; min-height: 44px; align-items: center; }
+    .credits { grid-column: 8 / span 5; }
+    .credits h2 { font-family: var(--font-body); font-weight: 500; font-size: var(--step-0); letter-spacing: 0; margin-bottom: var(--space-3); }
+    .credits ol { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-2); color: var(--muted); }
+    .credits a { color: var(--ink); }
+    @media (max-width: 900px) { .site-foot .name, .site-foot .links, .credits { grid-column: 1 / -1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head wrap">
+    <a class="logo" href="#top">The Harbour Gallery</a>
+    <button class="quiet menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Exhibition">
+      <ul>
+        <li><a href="#idea">Why the sea</a></li>
+        <li><a href="#works">Six prints</a></li>
+        <li><a href="#period">1830–1860</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <button class="quiet theme-btn" type="button" aria-pressed="false" id="theme-btn">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <span class="label">Night</span>
+    </button>
+    <a class="button head-book" href="#book">Book tickets</a>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-title">
+        <h1 id="hero-title">Tides&nbsp;of Paper</h1>
+        <p class="deck">Japanese woodblock prints of the sea, <span class="nowrap" data-source="user">1830–1860</span></p>
+      </div>
+      <figure class="hero-print" data-frame>
+        <div class="print-stack">
+          <img class="day" src="assets/naruto-900.webp" srcset="assets/naruto-900.webp 613w, assets/naruto-1800.webp 1226w" sizes="(max-width: 760px) 70vw, 28rem" width="1226" height="1800" fetchpriority="high"
+               alt="Hiroshige’s Naruto whirlpool: white-crested waves breaking on dark rocks, a spiral of blue water at the foot of the sheet, birds over a pale sky.">
+          <img class="night" src="assets/naruto-aizuri-900.webp" srcset="assets/naruto-aizuri-900.webp 613w, assets/naruto-aizuri-1800.webp 1226w" sizes="(max-width: 760px) 70vw, 28rem" width="1226" height="1800" loading="lazy" alt="" aria-hidden="true">
+        </div>
+        <figcaption>
+          <span class="day-only">Utagawa Hiroshige, <i>Naruto Whirlpool, Awa Province</i>, c. 1853. The Metropolitan Museum of Art.</span>
+          <span class="night-only">Night view: the same Hiroshige in blue alone, after the aizuri-e of the 1830s. A digital treatment.</span>
+        </figcaption>
+      </figure>
+      <p class="slip" data-source="user">14 March – 6 September</p>
+      <div class="hero-act">
+        <p class="venue"><span class="nowrap">The Harbour Gallery,</span><br>Plymouth</p>
+        <a class="button" href="#book">Book tickets</a>
+      </div>
+    </section>
+
+    <section class="section wrap grid idea" id="idea" aria-labelledby="idea-title">
+      <h2 id="idea-title">For thirty years, Edo’s printmakers looked out to sea</h2>
+      <div class="body">
+        <p>Around 1830 a new blue reached the print workshops of Edo. Prussian blue held its colour, ran into soft gradations and printed deep in layers, and the sea became a subject in its own right.</p>
+        <p>Hokusai, Hiroshige and Kuniyoshi filled it with fishermen, ferries, whirlpools and the long line of the horizon. These were everyday prints, sold cheaply to anyone. Six from the exhibition are shown here.</p>
+      </div>
+      <p class="margin"><b>Bero-ai</b>, “Berlin blue”: the Japanese name for Prussian blue, first made in Berlin in the early 1700s and imported through Nagasaki.</p>
+    </section>
+
+    <section class="flip blocks section" id="blocks" aria-labelledby="blocks-title">
+      <div class="wrap grid">
+        <h2 id="blocks-title">One print, block by block</h2>
+        <p class="lede">A colour print is many impressions on one sheet, each from its own carved block, laid down in order. Lay them yourself.</p>
+        <figure class="stage-fig" data-frame>
+          <div class="stage">
+            <img class="base" src="assets/pull-1-900.webp" srcset="assets/pull-1-900.webp 900w, assets/pull-1-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 56rem" width="1800" height="1210" loading="lazy"
+                 alt="Under the Wave off Kanagawa as the key block alone: dark outlines of the wave, the boats and Mount Fuji on bare paper.">
+            <img class="layer" data-step="2" src="assets/pull-2-900.webp" srcset="assets/pull-2-900.webp 900w, assets/pull-2-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 56rem" width="1800" height="1210" loading="lazy"
+                 alt="The key block with the pale colours added: a grey sky, pale blue water and pale boats, the wave still mostly bare.">
+            <img class="layer" data-step="3" src="assets/pull-3-900.webp" srcset="assets/pull-3-900.webp 900w, assets/pull-3-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 56rem" width="1800" height="1210" loading="lazy"
+                 alt="The finished print, with the deep Prussian blue in the wave and the sea.">
+            <span class="baren" aria-hidden="true"></span>
+          </div>
+          <p class="vh" id="pull-status" aria-live="polite"></p>
+          <figcaption class="cap">Katsushika Hokusai, <i>Under the Wave off Kanagawa</i>, <span class="nowrap">c. 1830–32</span>. The stages are separated digitally from The Met’s photograph as a simplified sequence; they are not the original blocks, which do not survive.</figcaption>
+        </figure>
+        <div class="pull-col">
+          <ol class="pulls">
+            <li data-step="1">
+              <h3>Key block</h3>
+              <p>The outlines, carved first. Every colour block is cut to register with it.</p>
+            </li>
+            <li data-step="2">
+              <h3>Pale colours</h3>
+              <p>Lighter blocks go down before dark ones: the grey sky, the pale water, the boats.</p>
+            </li>
+            <li data-step="3">
+              <h3>Prussian blue</h3>
+              <p>The deepest colour last: the imported blue that made Hokusai’s Fuji views famous.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="works" aria-labelledby="works-title">
+      <div class="works-head">
+        <h2 id="works-title">Six prints from the walls</h2>
+        <p>In the order they were made, from Hokusai’s fishermen to Hiroshige’s last calm sea. Select a print to see it larger, with its full catalogue entry.</p>
+      </div>
+      <ol class="works grid">
+        <li class="work" data-medium="Woodblock print; ink and color on paper" data-size="18.4 × 25.4 cm" data-credit="The Metropolitan Museum of Art, Henry L. Phillips Collection, Bequest of Henry L. Phillips, 1939 (JP2920)" data-url="https://www.metmuseum.org/art/collection/search/55739" data-full="assets/noboto-1800.webp" data-w="1800" data-h="1231">
+          <button class="work-open" type="button" aria-label="See larger: Noboto at Shimōsa">
+            <img src="assets/noboto-900.webp" srcset="assets/noboto-900.webp 900w, assets/noboto-1800.webp 1800w" sizes="(max-width: 760px) 84vw, 25rem" width="1800" height="1231" loading="lazy"
+                 alt="Shellfish gatherers bent over the sand flats of a blue bay, baskets at their feet, a village of white storehouses on the far shore.">
+          </button>
+          <div class="work-cap">
+            <h3>Noboto at Shimōsa</h3>
+            <p class="by">Katsushika Hokusai, <span class="nowrap">1832–33</span></p>
+            <p class="note">From <i>One Thousand Pictures of the Sea</i>, a series about the people who live off the water rather than the water itself.</p>
+            <p class="credit">The Metropolitan Museum of Art, New York</p>
+          </div>
+        </li>
+        <li class="work" data-medium="Woodblock print; ink and color on paper" data-size="23.8 × 37.8 cm" data-credit="The Metropolitan Museum of Art, Gift of Louis V. Ledoux, 1927 (JP1491)" data-url="https://www.metmuseum.org/art/collection/search/55587" data-full="assets/kuwana-1800.webp" data-w="1800" data-h="1132">
+          <button class="work-open" type="button" aria-label="See larger: Kuwana, Seven-Ri Ferry at the Port">
+            <img src="assets/kuwana-900.webp" srcset="assets/kuwana-900.webp 900w, assets/kuwana-1800.webp 1800w" sizes="(max-width: 760px) 100vw, 31rem" width="1800" height="1132" loading="lazy"
+                 alt="Two cargo boats with tall furled sails come in past a castle wall; more sails stand on a flat blue sea under a pale yellow sky.">
+          </button>
+          <div class="work-cap">
+            <h3>Kuwana: Seven-&#8288;Ri Ferry at the Port</h3>
+            <p class="by">Utagawa Hiroshige, <span class="nowrap">c. 1833–34</span></p>
+            <p class="note">From <i>Fifty-three Stations of the Tōkaidō</i>. Travellers crossed seven ri of open water here. Two cargo boats come in past the castle wall to the landing.</p>
+            <p class="credit">The Metropolitan Museum of Art, New York</p>
+          </div>
+        </li>
+        <li class="work" data-medium="Woodblock print; ink and color on paper" data-size="22.5 × 34.9 cm" data-credit="The Metropolitan Museum of Art, Henry L. Phillips Collection, Bequest of Henry L. Phillips, 1939 (JP2860)" data-url="https://www.metmuseum.org/art/collection/search/45287" data-full="assets/nichiren-1800.webp" data-w="1800" data-h="1156">
+          <button class="work-open" type="button" aria-label="See larger: Calming the Stormy Sea at Tsunoda">
+            <img src="assets/nichiren-900.webp" srcset="assets/nichiren-900.webp 900w, assets/nichiren-1800.webp 1800w" sizes="(max-width: 760px) 100vw, 44rem" width="1800" height="1156" loading="lazy"
+                 alt="A small boat pitches between two walls of blue water; the monk Nichiren stands calm in red at the prow while the crew cling on.">
+          </button>
+          <div class="work-cap">
+            <h3>Calming the Stormy Sea at Tsunoda</h3>
+            <p class="by">Utagawa Kuniyoshi, <span class="nowrap">1835–36</span></p>
+            <p class="note">From a series on the life of the monk Nichiren. On his way into exile he writes a prayer on the waves, and the storm drops.</p>
+            <p class="credit">The Metropolitan Museum of Art, New York</p>
+          </div>
+        </li>
+        <li class="work" data-medium="Woodblock print; ink and color on paper; vertical ōban" data-size="35.6 × 24.4 cm" data-credit="The Metropolitan Museum of Art, Rogers Fund, 1919 (JP1198)" data-url="https://www.metmuseum.org/art/collection/search/53783" data-full="assets/naruto-1800.webp" data-w="1226" data-h="1800">
+          <button class="work-open" type="button" aria-label="See larger: Naruto Whirlpool, Awa Province">
+            <img src="assets/naruto-900.webp" srcset="assets/naruto-900.webp 613w, assets/naruto-1800.webp 1226w" sizes="(max-width: 760px) 84vw, 25rem" width="1226" height="1800" loading="lazy"
+                 alt="Hiroshige’s Naruto whirlpool: waves breaking on dark rocks above a tight blue spiral of water.">
+          </button>
+          <div class="work-cap">
+            <h3>Naruto Whirlpool, Awa Province</h3>
+            <p class="by">Utagawa Hiroshige, c. 1853</p>
+            <p class="note">From <i>Famous Places in the Sixty-odd Provinces</i>. The tide races between Awaji and Shikoku and turns on itself; Hiroshige stands the view upright.</p>
+            <p class="credit">The Metropolitan Museum of Art, New York</p>
+          </div>
+        </li>
+        <li class="work work--wide" data-medium="Triptych of woodblock prints; ink and color on paper" data-size="36.8 × 74.9 cm" data-credit="The Metropolitan Museum of Art, Henry L. Phillips Collection, Bequest of Henry L. Phillips, 1939 (JP2834a–c)" data-url="https://www.metmuseum.org/art/collection/search/45025" data-full="assets/awa-2600.webp" data-w="2600" data-h="1286">
+          <button class="work-open" type="button" aria-label="See larger: The Whirlpools of Awa">
+            <img src="assets/awa-1400.webp" srcset="assets/awa-1400.webp 1400w, assets/awa-2600.webp 2600w" sizes="(max-width: 760px) 100vw, 50rem" width="2600" height="1286" loading="lazy"
+                 alt="A wide view of the strait at Naruto across three joined sheets: islands, distant hills and a sea full of small whirlpools.">
+          </button>
+          <div class="work-cap">
+            <h3>The Whirlpools of Awa</h3>
+            <p class="by">Utagawa Hiroshige, 1857</p>
+            <p class="note">Three sheets read as one view of the same strait, four years on. The whirlpools shrink to a field of small spirals and the islands hold still.</p>
+            <p class="credit">The Metropolitan Museum of Art, New York</p>
+          </div>
+        </li>
+        <li class="work" data-medium="Woodblock print (nishiki-e); ink and color on paper; vertical ōban" data-size="36.2 × 24 cm" data-credit="The Metropolitan Museum of Art, Rogers Fund, 1919 (JP1186)" data-url="https://www.metmuseum.org/art/collection/search/55096" data-full="assets/miura-1800.webp" data-w="1219" data-h="1800">
+          <button class="work-open" type="button" aria-label="See larger: The Sea at Miura in Sagami Province">
+            <img src="assets/miura-900.webp" srcset="assets/miura-900.webp 609w, assets/miura-1800.webp 1219w" sizes="(max-width: 760px) 84vw, 25rem" width="1219" height="1800" loading="lazy"
+                 alt="A calm pale sea with small sailing boats and pine-covered islets; Mount Fuji rises white against a red band of dawn.">
+          </button>
+          <div class="work-cap">
+            <h3>The Sea at Miura in Sagami Province</h3>
+            <p class="by">Utagawa Hiroshige, 1858</p>
+            <p class="note">From his second <i>Thirty-six Views of Mount Fuji</i>, dated 1858, the year he died. A still sea, with Fuji white against a band of red sky.</p>
+            <p class="credit">The Metropolitan Museum of Art, New York</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="period" id="period" aria-labelledby="period-title">
+      <div class="wrap">
+        <h2 id="period-title">Thirty years on the water</h2>
+        <div class="scale" aria-hidden="true">
+          <span class="tick" style="--x: 0%"><b>c. 1830</b></span>
+          <span class="tick" style="--x: 11.7%"><b>1833–34</b></span>
+          <span class="tick" style="--x: 40%"><b>1842</b></span>
+          <span class="tick" style="--x: 63.3%"><b>1849</b></span>
+          <span class="tick" style="--x: 76.7%"><b>1853</b></span>
+          <span class="tick" style="--x: 93.3%"><b>1858</b></span>
+        </div>
+        <ol class="tide">
+          <li><p class="year">c. 1830</p><p>Prussian blue becomes cheap enough for print publishers. Hokusai begins <i>Thirty-six Views of Mount Fuji</i>.</p></li>
+          <li><p class="year">1833–34</p><p>Hiroshige’s <i>Fifty-three Stations of the Tōkaidō</i> is published and makes his name.</p></li>
+          <li><p class="year">1842</p><p>The Tenpō reforms ban prints of actors and courtesans and limit colours. Landscape and legend fill the gap.</p></li>
+          <li><p class="year">1849</p><p>Hokusai dies in Edo, aged 88, still drawing.</p></li>
+          <li><p class="year">1853</p><p>Commodore Perry’s ships anchor off Uraga. The sea brings the outside world to Edo Bay.</p></li>
+          <li><p class="year">1858</p><p>Hiroshige dies in the cholera epidemic. A year later Yokohama opens to foreign trade.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section wrap visit" id="visit" aria-labelledby="visit-title">
+      <h2 id="visit-title">Visit</h2>
+      <p class="lede"><span data-source="user">14 March – 6 September</span> at The Harbour Gallery, Plymouth.</p>
+
+      <!-- NEEDS: ticketing endpoint. The form validates and confirms in the page; nothing is sent yet. See comp.md. -->
+      <form class="ticket" id="book" method="post" novalidate aria-label="Book tickets">
+        <div class="stub">
+          <div>
+            <p class="title">Tides of Paper</p>
+            <p class="when" data-source="user">14 March –<br>6 September</p>
+            <p>The Harbour Gallery, Plymouth</p>
+          </div>
+          <img class="stub-art" src="assets/nichiren-detail-320.webp" srcset="assets/nichiren-detail-320.webp 320w, assets/nichiren-detail-640.webp 640w" sizes="10rem" width="640" height="640" loading="lazy" alt="" data-frame>
+        </div>
+        <div class="t-body">
+          <fieldset>
+            <legend>Tickets</legend>
+            <div class="prices">
+              <div class="price" data-price="12">
+                <span class="amt" data-source="user">£12</span><span class="who" id="l-adult">Adults</span>
+                <div class="qty"><button type="button" data-d="-1" aria-label="One fewer adult ticket">−</button><input type="number" inputmode="numeric" min="0" max="10" value="0" name="adult" aria-labelledby="l-adult" aria-describedby="e-qty"><button type="button" data-d="1" aria-label="One more adult ticket">+</button></div>
+              </div>
+              <div class="price" data-price="8">
+                <span class="amt" data-source="user">£8</span><span class="who" id="l-conc">Concessions</span>
+                <div class="qty"><button type="button" data-d="-1" aria-label="One fewer concession ticket">−</button><input type="number" inputmode="numeric" min="0" max="10" value="0" name="concession" aria-labelledby="l-conc" aria-describedby="e-qty"><button type="button" data-d="1" aria-label="One more concession ticket">+</button></div>
+              </div>
+              <div class="price" data-price="0">
+                <span class="amt">Free</span><span class="who" id="l-u18">Under-18s</span>
+                <div class="qty"><button type="button" data-d="-1" aria-label="One fewer under-18 ticket">−</button><input type="number" inputmode="numeric" min="0" max="10" value="0" name="under18" aria-labelledby="l-u18" aria-describedby="e-qty"><button type="button" data-d="1" aria-label="One more under-18 ticket">+</button></div>
+              </div>
+              <div class="price" data-price="0">
+                <span class="amt">Free</span><span class="who" id="l-mem">Members</span>
+                <div class="qty"><button type="button" data-d="-1" aria-label="One fewer member ticket">−</button><input type="number" inputmode="numeric" min="0" max="10" value="0" name="member" aria-labelledby="l-mem" aria-describedby="e-qty"><button type="button" data-d="1" aria-label="One more member ticket">+</button></div>
+              </div>
+            </div>
+            <p class="error" id="e-qty" aria-live="polite"></p>
+          </fieldset>
+          <div class="fields">
+            <div class="field">
+              <label for="f-date">Day of your visit</label>
+              <!-- SAMPLE: the year of the run (2027) is assumed for the date picker; it is never shown on the page. -->
+              <input id="f-date" name="date" type="date" min="2027-03-14" max="2027-09-06" required aria-describedby="h-date e-date" data-sample>
+              <p class="hint" id="h-date">Closed on Mondays.</p>
+              <p class="error" id="e-date" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email for your tickets</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+              <p class="error" id="e-email" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="t-foot">
+            <p class="total" aria-live="polite"><small>Total</small><span id="total">£0</span></p>
+            <button class="button" type="submit">Reserve tickets</button>
+            <p class="error" id="e-send" role="alert"></p>
+          </div>
+        </div>
+        <div class="done" role="status" tabindex="-1" id="done">
+          <h3>Your visit is booked</h3>
+          <p id="done-text"></p>
+          <p class="hint">Members, please bring your card to the desk.</p>
+          <p><button class="quiet" type="button" id="again">Change the booking</button></p>
+        </div>
+      </form>
+
+      <div class="visit-info grid">
+        <div class="hours" data-sample>
+          <!-- SAMPLE: replace with the gallery's real opening hours -->
+          <h3>Opening hours</h3>
+          <ol class="week">
+            <li class="closed" data-day="1"><span class="d">Mon</span><span class="h">Closed</span></li>
+            <li data-day="2"><span class="d">Tue</span><span class="h">10:00–17:00</span></li>
+            <li data-day="3"><span class="d">Wed</span><span class="h">10:00–17:00</span></li>
+            <li data-day="4"><span class="d">Thu</span><span class="h">10:00–20:00</span></li>
+            <li data-day="5"><span class="d">Fri</span><span class="h">10:00–17:00</span></li>
+            <li data-day="6"><span class="d">Sat</span><span class="h">10:00–17:00</span></li>
+            <li data-day="0"><span class="d">Sun</span><span class="h">10:00–17:00</span></li>
+          </ol>
+        </div>
+        <div class="access" data-sample>
+          <!-- SAMPLE: replace with the gallery's real access information -->
+          <h3>Access</h3>
+          <ul>
+            <li>Step-free from the street, with a lift to the exhibition rooms.</li>
+            <li>Seats in every room and folding stools to borrow.</li>
+            <li>Large-print labels at the entrance to the show.</li>
+            <li>Assistance dogs welcome.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot wrap grid">
+    <div class="name">
+      <b>The Harbour Gallery</b>
+      <p>Plymouth</p>
+      <p style="margin-top: var(--space-3)"><i>Tides of Paper: Japanese woodblock prints of the sea, <span class="nowrap">1830–1860</span></i>. <span data-source="user">14 March – 6 September</span>.</p>
+    </div>
+    <ul class="links">
+      <li><a href="#idea">The idea</a></li>
+      <li><a href="#works">The prints</a></li>
+      <li><a href="#period">1830–1860</a></li>
+      <li><a href="#book">Book tickets</a></li>
+    </ul>
+    <div class="credits">
+      <h2>Picture credits</h2>
+      <ol>
+        <li>Utagawa Hiroshige, <i>Naruto Whirlpool, Awa Province</i>, c. 1853. <a href="https://www.metmuseum.org/art/collection/search/53783">The Met, JP1198</a>, public domain (Open Access, CC0). Night view: blue-only treatment for this site.</li>
+        <li>Katsushika Hokusai, <i>Under the Wave off Kanagawa</i>, c. 1830–32. <a href="https://www.metmuseum.org/art/collection/search/45434">The Met, JP1847</a>, public domain. Block separations made for this site.</li>
+        <li>Katsushika Hokusai, <i>Noboto at Shimōsa</i>, 1832–33. <a href="https://www.metmuseum.org/art/collection/search/55739">The Met, JP2920</a>, public domain.</li>
+        <li>Utagawa Hiroshige, <i>Kuwana: Seven-Ri Ferry at the Port</i>, c. 1833–34. <a href="https://www.metmuseum.org/art/collection/search/55587">The Met, JP1491</a>, public domain.</li>
+        <li>Utagawa Kuniyoshi, <i>Calming the Stormy Sea at Tsunoda</i>, 1835–36. <a href="https://www.metmuseum.org/art/collection/search/45287">The Met, JP2860</a>, public domain.</li>
+        <li>Utagawa Hiroshige, <i>The Sea at Miura in Sagami Province</i>, 1858. <a href="https://www.metmuseum.org/art/collection/search/55096">The Met, JP1186</a>, public domain.</li>
+        <li>Utagawa Hiroshige, <i>The Whirlpools of Awa</i>, 1857. <a href="https://www.metmuseum.org/art/collection/search/45025">The Met, JP2834a–c</a>, public domain.</li>
+      </ol>
+    </div>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title" data-lenis-prevent>
+    <button class="quiet viewer-close" type="button" id="viewer-close">Close</button>
+    <div class="viewer-in">
+      <div class="viewer-img"><img id="viewer-img" src="assets/noboto-900.webp" alt="" width="1800" height="1231"></div>
+      <div class="viewer-text">
+        <h2 id="viewer-title">Under the Wave off Kanagawa</h2>
+        <p class="by" id="viewer-by"></p>
+        <p id="viewer-note"></p>
+        <dl>
+          <dt>Medium</dt><dd id="viewer-medium"></dd>
+          <dt>Size</dt><dd id="viewer-size"></dd>
+          <dt>Collection</dt><dd id="viewer-credit"></dd>
+        </dl>
+        <p><a class="textlink" id="viewer-link" href="https://www.metmuseum.org/art/collection/search/45434" rel="noopener" target="_blank">Catalogue entry at The Met (opens in a new tab)</a></p>
+        <div class="viewer-nav">
+          <button class="quiet" type="button" id="viewer-prev">Previous print</button>
+          <button class="quiet" type="button" id="viewer-next">Next print</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+
+      // Smooth scrolling: Lenis when motion is allowed; native otherwise or if the script did not load.
+      let lenis = null;
+      if (!reduce.matches && window.Lenis) lenis = window.lenis = new Lenis({ autoRaf: true, anchors: true });
+
+      // Day and night
+      const themeBtn = document.getElementById("theme-btn");
+      const meta = document.querySelector('meta[name="theme-color"]');
+      const css = getComputedStyle(root);
+      const syncTheme = () => {
+        const night = root.dataset.theme === "night";
+        themeBtn.setAttribute("aria-pressed", String(night));
+        meta.setAttribute("content", css.getPropertyValue(night ? "--night-bg" : "--day-bg").trim());
+      };
+      syncTheme();
+      themeBtn.addEventListener("click", () => {
+        root.dataset.theme = root.dataset.theme === "night" ? "day" : "night";
+        try { localStorage.setItem("tp-theme", root.dataset.theme); } catch (e) {}
+        syncTheme();
+      });
+
+      // Menu on small screens
+      const menuBtn = document.querySelector(".menu-btn");
+      const nav = document.getElementById("site-nav");
+      const setMenu = (open) => { nav.classList.toggle("is-open", open); menuBtn.setAttribute("aria-expanded", String(open)); };
+      menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
+      nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); menuBtn.focus(); } });
+
+      // The moment: lay the blocks of the Great Wave in order.
+      const stage = document.querySelector(".stage");
+      const layers = [...stage.querySelectorAll(".layer")];
+      const baren = stage.querySelector(".baren");
+      const items = [...document.querySelectorAll(".pulls li")];
+      let current = 1;
+      const buttons = items.map((li) => {
+        const h3 = li.querySelector("h3"), step = +li.dataset.step;
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "pull-btn"; b.dataset.step = step;
+        b.innerHTML = `<span class="n">${step}</span><span>${h3.textContent}</span>`;
+        h3.textContent = ""; h3.appendChild(b);
+        b.addEventListener("click", () => go(step));
+        return b;
+      });
+      const next = document.createElement("button");
+      next.type = "button"; next.className = "button pull-next";
+      next.textContent = "Lay the next block";
+      document.querySelector(".pull-col").appendChild(next);
+      next.addEventListener("click", () => go(current === 3 ? 1 : current + 1));
+      const names = ["Key block", "Pale colours", "Prussian blue"];
+      const status = document.getElementById("pull-status");
+      const sweep = (forward, span) => {
+        if (reduce.matches || !baren.animate) return;
+        baren.getAnimations().forEach((a) => a.cancel());
+        const w = stage.clientWidth;
+        baren.animate(
+          [{ transform: `translateX(${forward ? 0 : w}px)`, opacity: 1 }, { transform: `translateX(${forward ? w : 0}px)`, opacity: 1, offset: 0.95 }, { transform: `translateX(${forward ? w : 0}px)`, opacity: 0 }],
+          { duration: 900 + span, easing: "cubic-bezier(0.77, 0, 0.175, 1)" }
+        );
+      };
+      layers.forEach((l) => l.setAttribute("aria-hidden", "true"));
+      const go = (step) => {
+        step = Math.max(1, Math.min(3, step));
+        if (step === current) return;
+        const forward = step > current;
+        let changed = 0;
+        layers.forEach((l, i) => {
+          const s = i + 2, laid = s <= step, was = l.classList.contains("is-laid");
+          if (laid === was) return;
+          const order = forward ? s - current - 1 : current - s;
+          const delay = Math.max(0, order) * 260;
+          l.style.transition = reduce.matches ? "none" : `clip-path 900ms cubic-bezier(0.77, 0, 0.175, 1) ${delay}ms`;
+          l.classList.toggle("is-laid", laid);
+          changed++;
+        });
+        sweep(forward, (changed - 1) * 260);
+        layers.forEach((l, i) => l.setAttribute("aria-hidden", String(i + 2 !== step)));
+        stage.querySelector(".base").setAttribute("aria-hidden", String(step !== 1));
+        current = step;
+        status.textContent = `Step ${step} of 3: ${names[step - 1]}.`;
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.step === current)));
+        next.textContent = current === 3 ? "Lift the sheet and start again" : "Lay the next block";
+      };
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.step === 1)));
+
+      // The viewer
+      const works = [...document.querySelectorAll(".work")];
+      const viewer = document.getElementById("viewer");
+      const vImg = document.getElementById("viewer-img");
+      let at = 0, opener = null;
+      const show = (i) => {
+        at = (i + works.length) % works.length;
+        const w = works[at], img = w.querySelector("img");
+        const box = vImg.parentElement;
+        box.classList.add("is-loading");
+        vImg.onload = vImg.onerror = () => box.classList.remove("is-loading");
+        vImg.src = w.dataset.full; vImg.width = +w.dataset.w; vImg.height = +w.dataset.h; vImg.alt = img.alt;
+        document.getElementById("viewer-title").textContent = w.querySelector("h3").textContent;
+        document.getElementById("viewer-by").textContent = w.querySelector(".by").textContent;
+        document.getElementById("viewer-note").innerHTML = w.querySelector(".note").innerHTML;
+        document.getElementById("viewer-medium").textContent = w.dataset.medium;
+        document.getElementById("viewer-size").textContent = w.dataset.size;
+        document.getElementById("viewer-credit").textContent = w.dataset.credit;
+        document.getElementById("viewer-link").href = w.dataset.url;
+      };
+      works.forEach((w, i) => w.querySelector(".work-open").addEventListener("click", (e) => {
+        opener = e.currentTarget; show(i); viewer.showModal(); lenis && lenis.stop();
+      }));
+      document.getElementById("viewer-prev").addEventListener("click", () => show(at - 1));
+      document.getElementById("viewer-next").addEventListener("click", () => show(at + 1));
+      document.getElementById("viewer-close").addEventListener("click", () => viewer.close());
+      viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+      viewer.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
+      viewer.addEventListener("close", () => { lenis && lenis.start(); setTimeout(() => works[at].querySelector(".work-open").focus(), 0); });
+
+      // Tickets
+      const form = document.getElementById("book");
+      const qtys = [...form.querySelectorAll(".price")];
+      const totalEl = document.getElementById("total");
+      const count = () => qtys.map((p) => ({ n: Math.max(0, Math.min(10, parseInt(p.querySelector("input").value, 10) || 0)), price: +p.dataset.price, who: p.querySelector(".who").textContent }));
+      const update = () => {
+        totalEl.textContent = "£" + count().reduce((s, q) => s + q.n * q.price, 0);
+        qtys.forEach((p) => { const v = parseInt(p.querySelector("input").value, 10) || 0; p.querySelector("[data-d='-1']").disabled = v <= 0; p.querySelector("[data-d='1']").disabled = v >= 10; });
+      };
+      qtys.forEach((p) => {
+        const input = p.querySelector("input");
+        p.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+          input.value = Math.max(0, Math.min(10, (parseInt(input.value, 10) || 0) + +b.dataset.d)); update();
+          document.getElementById("e-qty").textContent = "";
+        }));
+        input.addEventListener("input", update);
+        input.addEventListener("change", () => {
+          const raw = parseInt(input.value, 10), v = Math.max(0, Math.min(10, raw || 0));
+          if (raw !== v) document.getElementById("e-qty").textContent = raw > 10 ? "Up to 10 tickets of each kind per booking." : "Use a whole number from 0 to 10.";
+          input.value = v; update();
+        });
+      });
+      const err = (id, msg, field) => { document.getElementById(id).textContent = msg; if (field) field.setAttribute("aria-invalid", msg ? "true" : "false"); };
+      const dateIn = document.getElementById("f-date"), mailIn = document.getElementById("f-email");
+      const fmt = (d) => d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const c = count(), n = c.reduce((s, q) => s + q.n, 0);
+        let first = null;
+        err("e-qty", n ? "" : "Choose at least one ticket.");
+        if (!n) first = first || form.querySelector(".qty button[data-d='1']");
+        const v = dateIn.value, d = v ? new Date(v + "T00:00:00Z") : null;
+        let dm = "";
+        if (!v) dm = "Pick the day you’d like to come.";
+        else if (v < dateIn.min || v > dateIn.max) dm = "The exhibition runs from 14 March to 6 September.";
+        else if (d.getUTCDay() === 1) dm = "The gallery is closed on Mondays. Try the Tuesday after.";
+        err("e-date", dm, dateIn); if (dm) first = first || dateIn;
+        const m = mailIn.value.trim();
+        const mm = !m ? "Add an email so we can send your tickets." : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m) ? "That email is missing something: it needs an @ and a domain." : "";
+        err("e-email", mm, mailIn); if (mm) first = first || mailIn;
+        if (first) { first.focus(); return; }
+        const names = { Adults: ["adult", "adults"], Concessions: ["concession", "concessions"], "Under-18s": ["under-18", "under-18s"], Members: ["member", "members"] };
+        const parts = c.filter((q) => q.n).map((q) => `${q.n} ${names[q.who][q.n === 1 ? 0 : 1]}`);
+        const list = parts.length > 1 ? parts.slice(0, -1).join(", ") + " and " + parts.at(-1) : parts[0];
+        document.getElementById("done-text").textContent = `${list} for ${fmt(d)}. Total ${totalEl.textContent}. Your tickets are on their way to ${m}.`;
+        const submit = form.querySelector("button[type=submit]");
+        submit.disabled = true; submit.textContent = "Reserving…";
+        // NEEDS: ticketing endpoint. Replace this timeout with the real request and its error state.
+        setTimeout(() => {
+          submit.disabled = false; submit.textContent = "Reserve tickets";
+          form.classList.add("is-done");
+          document.getElementById("done").focus();
+        }, 600);
+      });
+      document.getElementById("again").addEventListener("click", () => { form.classList.remove("is-done"); form.querySelector(".qty input").focus(); });
+      update();
+
+      // Today in the opening-hours strip
+      const today = new Date().getDay();
+      const li = document.querySelector(`.week li[data-day="${today}"]`);
+      if (li) { li.classList.add("today"); const t = document.createElement("span"); t.className = "t"; t.textContent = "Today"; li.appendChild(t); }
+    })();
+  </script>
+</body>
+</html>

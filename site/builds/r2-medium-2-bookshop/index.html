@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Events at the Lantern Bookshop, Hebden Bridge: December to February</title>
+  <meta name="description" content="Author talks, a translated-fiction book club, story time, a poetry open mic and a zine workshop at the Lantern Bookshop in Hebden Bridge. Filter by type and reserve a place.">
+  <meta name="theme-color" content="#F3E2A0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&family=Rozha+One&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.31/dist/lenis.css">
+  <link rel="preload" as="image" href="assets/calder-valley-2400.webp" imagesrcset="assets/calder-valley-800.webp 800w, assets/calder-valley-1200.webp 1200w, assets/calder-valley-2400.webp 2400w" imagesizes="100vw" fetchpriority="high">
+  <style>
+    /* Picks: direction B "Riso programme" (assumed: nobody to pick, bolder one built) ·
+       faces Rozha One 400 (display) over Lexend 400/600 (body, a face drawn for reading ease), scale: typography.md steps -1..6 ·
+       tokens bg #F3E2A0, surface #EAD38A, ink #1B2550, muted #4A4A66, line #CDB66E, accent #B8321C, accent-ink #FFF6DC ·
+       radius 2px, spacing 4px scale (--space-1..10), big contrast: scale (a 6rem poster headline in the valley's sky against small printed tickets) ·
+       hero archetype: poster (centred headline set in the sky of a full-bleed halftone of the Calder valley) ·
+       moment: state-change (picking a filter re-prints the programme: tickets slide into place and each ink band rolls on like a pass through the drum) ·
+       scroll: lenis 1.3.31 (experience page, over five screens) ·
+       picture: Calder valley from Heptonstall, Scott L. Cockroft, public domain, two-ink halftone, sky = --bg exactly */
+    :root {
+      color-scheme: light;
+      --bg: #F3E2A0;
+      --surface: #EAD38A;
+      --ink: #1B2550;
+      --muted: #4A4A66;
+      --line: #CDB66E;
+      --accent: #B8321C;
+      --accent-ink: #FFF6DC;
+      --danger: #9A2814;
+
+      --font-display: "Rozha One", "Bodoni 72", Didot, Georgia, serif;
+      --font-body: "Lexend", "Segoe UI", system-ui, sans-serif;
+      --step--1: clamp(0.83rem, 0.80rem + 0.15vw, 0.94rem);
+      --step-0: clamp(1.00rem, 0.96rem + 0.20vw, 1.13rem);
+      --step-1: clamp(1.20rem, 1.12rem + 0.40vw, 1.50rem);
+      --step-2: clamp(1.44rem, 1.29rem + 0.75vw, 2.00rem);
+      --step-3: clamp(1.73rem, 1.45rem + 1.40vw, 2.66rem);
+      --step-4: clamp(2.07rem, 1.60rem + 2.35vw, 3.55rem);
+      --step-5: clamp(2.49rem, 1.70rem + 3.95vw, 4.74rem);
+      --step-6: clamp(2.99rem, 1.70rem + 6.40vw, 6.00rem);
+
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.5rem;
+      --space-6: 2rem; --space-7: 3rem; --space-8: 4rem; --space-9: 6rem; --space-10: 8rem;
+      --section: clamp(4rem, 3rem + 5vw, 9rem);
+      --gutter: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+      --max: 76rem;
+
+      --radius: 2px;
+
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+      --dur-press: 120ms; --dur-micro: 160ms; --dur-ui: 240ms; --dur-panel: 320ms; --dur-moment: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font-body); font-size: var(--step-0); line-height: 1.55;
+      text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; height: auto; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.02; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+    p { margin: 0; text-wrap: pretty; max-width: 62ch; }
+    b, strong { font-weight: 600; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+    ::selection { background: var(--ink); color: var(--bg); }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: var(--radius); }
+    .nowrap { white-space: nowrap; }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    .skip { position: absolute; left: var(--space-4); top: -4rem; min-height: 44px; display: inline-flex; align-items: center; padding: var(--space-2) var(--space-4); background: var(--ink); color: var(--bg); z-index: 10; }
+    .skip:focus { top: var(--space-4); }
+
+    .wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+
+    /* buttons */
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+      min-height: 48px; padding: var(--space-3) var(--space-5);
+      background: var(--accent); color: var(--accent-ink); border: 2px solid var(--accent);
+      border-radius: var(--radius); font: 600 var(--step-0)/1.1 var(--font-body); text-decoration: none; cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-press) var(--ease-out);
+    }
+    .button:active { transform: scale(0.97); }
+    .button--quiet { background: transparent; color: var(--ink); border-color: var(--ink); }
+    .button[aria-busy="true"], .button:disabled { cursor: progress; opacity: 0.75; }
+    @media (hover: hover) and (pointer: fine) {
+      .button:hover { background: color-mix(in oklab, var(--accent) 86%, var(--ink)); }
+      .button--quiet:hover { background: var(--ink); color: var(--bg); }
+    }
+    .textlink { font-weight: 600; text-decoration-thickness: 2px; min-height: 44px; display: inline-flex; align-items: center; }
+    @media (hover: hover) and (pointer: fine) { .textlink:hover { color: var(--accent); } }
+
+    /* header */
+    .site-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); min-height: 72px; padding-block: var(--space-3); position: relative; }
+    .wordmark { font: 400 var(--step-1)/1 var(--font-display); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+    @media (max-width: 22.5rem) { .site-head .wordmark { font-size: var(--step-0); } }
+    .site-nav ul { display: flex; gap: var(--space-2); }
+    .site-nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--space-3); font-weight: 600; text-decoration: none; border-radius: var(--radius); }
+    @media (hover: hover) and (pointer: fine) { .site-nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; } }
+    .menu-button { display: none; }
+    @media (max-width: 47.5rem) {
+      .js .menu-button {
+        display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4);
+        background: transparent; color: var(--ink); border: 2px solid var(--ink); border-radius: var(--radius);
+        font: 600 var(--step--1)/1 var(--font-body); cursor: pointer;
+      }
+      .js .site-nav { position: absolute; top: 100%; right: 0; left: 0; z-index: 5; background: var(--bg); border-block: 2px solid var(--ink); padding: var(--space-3) 0; }
+      .js .site-nav[data-open="false"] { display: none; }
+      .js .site-nav ul { flex-direction: column; }
+      .site-nav ul { flex-wrap: wrap; gap: 0; }
+    }
+
+    /* hero: a poster set in the valley's sky */
+    .hero { padding-top: clamp(2rem, 1rem + 4vw, 5rem); }
+    .hero__text { position: relative; z-index: 1; display: grid; justify-items: center; text-align: center; }
+    .hero h1 { font-size: var(--step-6); line-height: 0.98; letter-spacing: -0.015em; max-width: 11em; }
+    .hero__deck { font-size: var(--step-1); line-height: 1.4; margin-top: var(--space-5); max-width: 34ch; }
+    .hero .button { margin-top: var(--space-6); }
+    .hero__next { margin-top: var(--space-3); font-size: var(--step--1); max-width: none; }
+    .hero__next a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+    .hero__picture { margin: calc(-1 * clamp(0.5rem, 3.5vw, 4rem)) 0 0; position: relative; z-index: 0; }
+    .hero__picture img { width: 100%; height: auto; aspect-ratio: 2400 / 1253; }
+    .hero__picture figcaption { font-size: var(--step--1); color: var(--muted); padding-top: var(--space-2); text-align: right; text-wrap: balance; }
+
+    /* programme */
+    .programme { padding-block: var(--space-8) var(--section); }
+    .programme__head { display: grid; gap: var(--space-4); padding-bottom: var(--space-6); }
+    .programme__head h2 { font-size: var(--step-5); }
+    .programme__intro { font-size: var(--step-1); line-height: 1.4; max-width: 40ch; }
+    .filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-3); }
+    .filters[hidden] { display: none; }
+    .chip {
+      display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4);
+      background: transparent; color: var(--ink); border: 2px solid var(--ink); border-radius: var(--radius);
+      font: 600 var(--step-0)/1 var(--font-body); cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-press) var(--ease-out);
+    }
+    .chip span { font-weight: 400; }
+    .chip:active { transform: scale(0.97); }
+    .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+    @media (hover: hover) and (pointer: fine) { .chip[aria-pressed="false"]:hover { background: var(--surface); } }
+    .toggle { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding-inline: var(--space-3); font-weight: 600; cursor: pointer; }
+    .toggle input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--ink); }
+    .programme__count { color: var(--muted); font-size: var(--step--1); }
+
+    .events { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+    .sample-note { font-size: var(--step--1); color: var(--muted); padding-left: var(--space-3); border-left: 2px solid var(--muted); }
+    @media (min-width: 56rem) { .events { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7) var(--gutter); } }
+    .ticket { display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius); scroll-margin-top: var(--space-6); }
+    @supports (grid-template-rows: subgrid) {
+      .ticket { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; }
+    }
+    .ticket[hidden] { display: none; }
+    .ticket__band {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-4);
+      margin: 0; max-width: none; padding: var(--space-4) var(--space-5); background: var(--ink); color: var(--bg); border-radius: var(--radius) var(--radius) 0 0;
+    }
+    .ticket__band time { font: 400 var(--step-3)/1 var(--font-display); }
+    .ticket__out { padding: 0 var(--space-2); margin-right: var(--space-2); background: var(--bg); color: var(--ink); border-radius: var(--radius); }
+    .ticket__band span { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ticket__body { flex: 1; padding: var(--space-5) var(--space-5) var(--space-6); }
+    .ticket__type { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-size: var(--step--1); margin-bottom: var(--space-2); }
+    .ticket__type b { font-weight: 600; }
+    .ticket__type span { color: var(--muted); }
+    .ticket h3 { font-size: var(--step-3); line-height: 1.08; }
+    .ticket__desc { margin-top: var(--space-3); }
+    .ticket__stub {
+      position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3);
+      padding: var(--space-4) var(--space-5) var(--space-5); border-top: 2px dashed color-mix(in oklab, var(--ink) 40%, var(--surface));
+    }
+    .ticket__stub::before, .ticket__stub::after { content: ""; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); }
+    .ticket__stub::before { left: -10px; }
+    .ticket__stub::after { right: -10px; }
+    .ticket__price { margin: 0; font: 400 var(--step-2)/1 var(--font-display); font-variant-numeric: lining-nums tabular-nums; }
+    .ticket__price small { display: block; margin-top: var(--space-1); font: 400 var(--step--1)/1.4 var(--font-body); color: var(--muted); }
+    .button--ink { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    @media (hover: hover) and (pointer: fine) { .button--ink:hover { background: color-mix(in oklab, var(--ink) 82%, var(--bg)); } }
+    .events__empty { padding-block: var(--space-8); font-size: var(--step-1); }
+    .events__empty[hidden] { display: none; }
+    .events__empty button { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; cursor: pointer; min-height: 44px; }
+
+    /* newsletter: the one ground flip */
+    .letter { background: var(--ink); color: var(--bg); padding-block: var(--section); }
+    .letter__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7) var(--gutter); align-items: center; }
+    .letter__main > * { min-width: 0; }
+    .letter__row .input { min-width: 0; }
+    .letter__main { grid-column: 1 / -1; display: grid; gap: var(--space-6); }
+    .specimen { grid-column: 1 / -1; background: var(--bg); color: var(--ink); border-radius: var(--radius); padding: var(--space-6); display: grid; gap: var(--space-3); }
+    .letter .specimen p { color: var(--ink); }
+    .specimen__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); padding-bottom: var(--space-3); border-bottom: 2px solid var(--ink); }
+    .specimen__head b { font: 400 var(--step-2)/1 var(--font-display); }
+    .specimen__head span { font-size: var(--step--1); white-space: nowrap; }
+    .specimen ul { display: grid; gap: var(--space-2); }
+    .specimen li { padding-left: var(--space-4); position: relative; }
+    .specimen li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; background: var(--accent); }
+    .letter .specimen .specimen__foot { font-size: var(--step--1); color: var(--muted); }
+    @media (min-width: 60rem) {
+      .letter__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .letter__main { grid-column: 1 / span 7; }
+      .specimen { grid-column: 9 / -1; }
+    }
+    .letter__grid { display: grid; gap: var(--space-6); }
+    .letter__grid > * { max-width: 46rem; }
+    .letter h2 { font-size: var(--step-5); }
+    .letter__lede { font-size: var(--step-1); line-height: 1.4; }
+    .letter p { color: color-mix(in oklab, var(--bg) 80%, var(--ink)); }
+    .letter :focus-visible { outline-color: var(--bg); }
+    .field { display: grid; gap: var(--space-2); }
+    .field label { font-weight: 600; }
+    .field .hint { font-size: var(--step--1); }
+    .input {
+      width: 100%; min-height: 48px; padding: var(--space-3) var(--space-4);
+      font: 400 var(--step-0)/1.3 var(--font-body); color: var(--ink); background: var(--bg);
+      border: 2px solid var(--ink); border-radius: var(--radius);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .input[aria-invalid="true"] { border-color: var(--danger); }
+    textarea.input { min-height: 5.5rem; resize: vertical; }
+    .letter .input { background: var(--bg); }
+    .letter .button { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+    @media (hover: hover) and (pointer: fine) { .letter .button:hover { background: var(--surface); } }
+    .letter__row { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+    .letter__row .input { flex: 1 1 14rem; width: auto; }
+    .error { font-size: var(--step--1); font-weight: 600; color: var(--danger); }
+    .error:empty { display: none; }
+    .letter .error { color: var(--bg); background: var(--accent); padding: var(--space-1) var(--space-2); border-radius: var(--radius); justify-self: start; }
+    .done { display: grid; gap: var(--space-3); }
+    .done[hidden] { display: none; }
+    .done h3 { font-size: var(--step-3); }
+
+    /* visit */
+    .visit { padding-block: var(--section); }
+    .visit h2 { font-size: var(--step-5); }
+    .visit__top { display: grid; gap: var(--space-7) var(--gutter); align-items: start; }
+    .visit__intro { margin-top: var(--space-4); font-size: var(--step-1); line-height: 1.4; }
+    .visit .sample-note { margin-top: var(--space-7); }
+    .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: var(--space-4); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+    .week li { display: grid; align-content: start; gap: var(--space-2); padding: var(--space-4) var(--space-3) var(--space-5); border-left: 1px solid var(--line); }
+    .week li:first-child { border-left: 0; }
+    .week__day { font: 400 var(--step-2)/1 var(--font-display); }
+    .week__hours { font-variant-numeric: tabular-nums; font-size: var(--step--1); }
+    .week__today { font-size: var(--step--1); font-weight: 600; }
+    .week__today:empty { display: none; }
+    .week li[data-today] { background: var(--ink); color: var(--bg); }
+    .week li.is-closed .week__hours { color: var(--muted); }
+    .week li[data-today].is-closed .week__hours { color: var(--bg); }
+    .week__hours { white-space: nowrap; }
+    @media (max-width: 64rem) {
+      .week { grid-template-columns: minmax(0, 1fr); }
+      .week li { grid-template-columns: 5rem minmax(0, 1fr) auto; align-items: baseline; border-left: 0; border-top: 1px solid var(--line); padding: var(--space-3) var(--space-2); }
+      .week li:first-child { border-top: 0; }
+      .week__hours { font-size: var(--step-0); }
+    }
+    .visit__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-7) var(--gutter); margin-top: var(--space-8); }
+    .visit__grid > div { grid-column: 1 / -1; }
+    @media (min-width: 52rem) {
+      .access { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+      .visit__top { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .visit__top > div:first-child { grid-column: 1 / span 7; }
+      .visit__top .visit__where { grid-column: 9 / -1; }
+    }
+    .visit h3 { font-size: var(--step-3); margin-bottom: var(--space-4); }
+    .visit address { font-style: normal; font-size: var(--step-1); line-height: 1.4; }
+    .access { display: grid; gap: var(--space-5); }
+    .access li { display: grid; align-content: start; gap: var(--space-1); padding-top: var(--space-4); border-top: 1px solid var(--ink); }
+    .access b { font-size: var(--step-1); font-weight: 600; }
+    .access span { text-wrap: pretty; }
+
+    /* footer */
+    .site-foot { border-top: 2px solid var(--ink); padding-block: var(--space-7); font-size: var(--step--1); }
+    .site-foot__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-6) var(--gutter); }
+    .site-foot__grid > * { grid-column: 1 / -1; }
+    @media (min-width: 52rem) {
+      .site-foot__brand { grid-column: 1 / span 4 !important; }
+      .site-foot__links { grid-column: 5 / span 3 !important; }
+      .site-foot__credits { grid-column: 8 / -1 !important; }
+    }
+    .site-foot .wordmark { font-size: var(--step-2); }
+    .site-foot h2 { font: 600 var(--step--1)/1.3 var(--font-body); margin-bottom: var(--space-2); }
+    .site-foot li a { display: inline-flex; align-items: center; min-height: 44px; }
+    .site-foot p + p { margin-top: var(--space-3); }
+
+    /* reservation dialog */
+    .reserve {
+      width: min(100% - 2 * var(--space-4), 34rem); max-height: min(92dvh, 52rem); padding: 0;
+      color: var(--ink); background: var(--bg); border: 2px solid var(--ink); border-radius: var(--radius);
+    }
+    .reserve::backdrop { background: color-mix(in oklab, var(--ink) 82%, transparent); }
+    .reserve__inner { padding: var(--space-6); display: grid; gap: var(--space-5); }
+    .reserve .sample-note { margin: 0; }
+    .reserve__top { display: flex; justify-content: space-between; align-items: start; gap: var(--space-4); }
+    .reserve h2 { font-size: var(--step-4); }
+    .reserve__event { font-weight: 600; margin-top: var(--space-2); }
+    .reserve__close { flex: none; min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; background: transparent; border: 2px solid var(--ink); border-radius: var(--radius); color: var(--ink); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-press) var(--ease-out); }
+    .reserve__close:active { transform: scale(0.97); }
+    @media (hover: hover) and (pointer: fine) { .reserve__close:hover { background: var(--surface); } }
+    .reserve form { display: grid; gap: var(--space-5); }
+    .reserve form[hidden], .letter form[hidden] { display: none; }
+    .done[tabindex="-1"]:focus { outline: none; }
+    .reserve__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+    .reserve .done p { max-width: 40ch; }
+    .select {
+      appearance: none; padding-right: var(--space-8); cursor: pointer;
+      background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+      background-position: calc(100% - 1.5rem) 55%, calc(100% - 1.1rem) 55%;
+      background-size: 0.4rem 0.4rem, 0.4rem 0.4rem; background-repeat: no-repeat;
+    }
+    html:not(.js) .reserve { display: block; position: static; margin: 0 auto var(--section); }
+    html:not(.js) .reserve__close { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reserve[open] { animation: sheet-in var(--dur-panel) var(--ease-drawer); }
+      @keyframes sheet-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#programme">Skip to the programme</a>
+
+  <header class="wrap site-head">
+    <a class="wordmark" href="#main" aria-label="The Lantern Bookshop, events">The Lantern Bookshop</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="On this page" data-open="false">
+      <ul>
+        <li><a href="#programme">Programme</a></li>
+        <li><a href="#newsletter">Newsletter</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- SAMPLE: every event, date, time, price and sold-out flag on this page is sample content; replace with the real programme (see comp.md) -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__text">
+        <h1 id="hero-title">What’s on at the Lantern</h1>
+        <p class="hero__deck">Talks, book clubs, story time and scissors, December to February.</p>
+        <a class="button" href="#programme">Choose an event</a>
+        <p class="hero__next" data-sample><span class="nowrap">First up: <a href="#e1">story time, Sat 19 Dec</a></span></p>
+      </div>
+
+      <figure class="hero__picture" data-overlap="the hero text ends on the picture&#39;s plain sky, which is printed in the page&#39;s own paper colour">
+        <img src="assets/calder-valley-1200.webp"
+             srcset="assets/calder-valley-800.webp 800w, assets/calder-valley-1200.webp 1200w, assets/calder-valley-2400.webp 2400w"
+             sizes="100vw" width="2400" height="1253" fetchpriority="high"
+             alt="The wooded Calder valley seen from the hillside above Hebden Bridge, the town’s roofs and the river along the valley floor, printed in navy on yellow.">
+        <figcaption class="wrap">The Calder valley from Heptonstall, looking down on Hebden Bridge. Photograph by Scott L. Cockroft, public domain.</figcaption>
+      </figure>
+    </section>
+
+    <section class="programme" id="programme" aria-labelledby="programme-title">
+      <div class="wrap">
+        <div class="programme__head">
+          <h2 id="programme-title">The programme</h2>
+          <p class="programme__intro">Pick the kind of evening you’re after. Prices are per person, and free events still need a place held.</p>
+          <div class="filters" role="group" aria-label="Show events by type" hidden>
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">Everything <span>8</span></button>
+            <button class="chip" type="button" data-filter="talk" aria-pressed="false">Talks and readings <span>3</span></button>
+            <button class="chip" type="button" data-filter="club" aria-pressed="false">Clubs <span>2</span></button>
+            <button class="chip" type="button" data-filter="kids" aria-pressed="false">Kids <span>2</span></button>
+            <button class="chip" type="button" data-filter="workshop" aria-pressed="false">Workshops <span>1</span></button>
+            <label class="toggle"><input type="checkbox" id="hide-sold"> Hide sold-out events</label>
+          </div>
+          <p class="programme__count" id="programme-count" aria-live="polite">All eight events, two of them sold out.</p>
+          <p class="sample-note">Sample programme: these events, dates and prices are examples until the shop’s own season goes in.</p>
+        </div>
+
+        <ol class="events" id="events" data-sample>
+          <li class="ticket" id="e1" data-type="kids" data-status="open">
+            <p class="ticket__band"><time datetime="2026-12-19">Sat 19 Dec</time><span>10:30–11:15am</span></p>
+            <div class="ticket__body">
+              <p class="ticket__type"><b>Kids</b><span>Ages 3–7</span></p>
+              <h3>Stories for the longest night</h3>
+              <p class="ticket__desc">Three picture books about the dark and the creatures who like it, none of them frightening. Grown-ups stay, and owl noises are welcome.</p>
+            </div>
+            <div class="ticket__stub">
+              <p class="ticket__price">Free</p>
+              <a class="button button--ink" href="#reserve" data-reserve="e1">Reserve a place</a>
+            </div>
+          </li>
+          <li class="ticket" id="e2" data-type="club" data-status="open">
+            <p class="ticket__band"><time datetime="2027-01-12">Tue 12 Jan</time><span>7–8:30pm</span></p>
+            <div class="ticket__body">
+              <p class="ticket__type"><b>Clubs</b><span>Translated fiction</span></p>
+              <h3>The Far Shelf: January</h3>
+              <p class="ticket__desc">This month, <cite>The Salt Orchard</cite>, translated from the Portuguese: three sisters and one disputed lemon tree. Read it, half-read it, or come to hear how it ends.</p>
+            </div>
+            <div class="ticket__stub">
+              <p class="ticket__price">£3<small>with tea</small></p>
+              <a class="button button--ink" href="#reserve" data-reserve="e2">Reserve a place</a>
+            </div>
+          </li>
+          <li class="ticket ticket--out" id="e3" data-type="talk" data-status="sold-out">
+            <p class="ticket__band"><time datetime="2027-01-14">Thu 14 Jan</time><span><b class="ticket__out">Sold out</b> 7:30–9pm</span></p>
+            <div class="ticket__body">
+              <p class="ticket__type"><b>Talks and readings</b><span>Author talk</span></p>
+              <h3>Mapping the Moor</h3>
+              <p class="ticket__desc">Walker and writer Hester Bairstow on drawing the paths above the Calder valley by hand, and the one footpath she still can’t find.</p>
+            </div>
+            <div class="ticket__stub">
+              <p class="ticket__price">Sold out<small>£6 a place</small></p>
+              <a class="button button--quiet" href="#reserve" data-reserve="e3">Join the waiting list</a>
+            </div>
+          </li>
+          <li class="ticket" id="e4" data-type="workshop" data-status="open">
+            <p class="ticket__band"><time datetime="2027-01-23">Sat 23 Jan</time><span>2–4:30pm</span></p>
+            <div class="ticket__body">
+              <p class="ticket__type"><b>Workshops</b><span>Ages 12 and up</span></p>
+              <h3>Cut, fold, staple: a zine workshop</h3>
+              <p class="ticket__desc">Make an eight-page zine from one sheet of paper. We supply scissors, glue, old magazines and the long-arm stapler; you bring an idea, or a grievance.</p>
+            </div>
+            <div class="ticket__stub">
+              <p class="ticket__price">£12<small>materials included</small></p>
+              <a class="button button--ink" href="#reserve" data-reserve="e4">Reserve a place</a>
+            </div>
+          </li>
+          <li class="ticket" id="e5" data-type="talk" data-status="open">
+            <p class="ticket__band"><time datetime="2027-01-29">Fri 29 Jan</time><span>7:30–9:30pm</span></p>
+            <div class="ticket__body">
+              <p class="ticket__type"><b>Talks and readings</b><span>Poetry open mic</span></p>
+              <h3>The Open Lectern</h3>
+              <p class="ticket__desc">Five minutes each at the lectern, signed up on the night. New poems, old favourites and first-timers all welcome; come to listen if you’d rather not read.</p>
+            </div>
+            <div class="ticket__stub">
+              <p class="ticket__price">Free</p>
+              <a class="button button--ink" href="#reserve" data-reserve="e5">Reserve a place</a>
+            </div>
+          </li>
+          <li class="ticket ticket--out" id="e6" data-type="kids" data-status="sold-out">
+            <p class="ticket__band"><time datetime="2027-02-06">Sat 6 Feb</time><span><b class="ticket__out">Sold out</b> 10:30–11:15am</span></p>
+            <div class="ticket__body">
+              <p class="ticket__type"><b>Kids</b><span>Ages 3–7</span></p>
+              <h3>Story time: the bear who borrowed a book</h3>
+              <p class="ticket__desc">A story about a very overdue library book and a very patient librarian, then badge-making. Free, and full: the waiting list is open.</p>
+            </div>
+            <div class="ticket__stub">
+              <p class="ticket__price">Sold out<small>Free, and full</small></p>
+              <a class="button button--quiet" href="#reserve" data-reserve="e6">Join the waiting list</a>
+            </div>
+          </li>
+          <li class="ticket" id="e7" data-type="club" data-status="open">
+            <p class="ticket__band"><time datetime="2027-02-09">Tue 9 Feb</time><span>7–8:30pm</span></p>
+            <div class="ticket__body">
+              <p class="ticket__type"><b>Clubs</b><span>Translated fiction</span></p>
+              <h3>The Far Shelf: February</h3>
+              <p class="ticket__desc"><cite>The Year of the Quiet Ferry</cite>, translated from the Finnish: a ferry captain, an island of twelve people and a winter that won’t end. Newcomers always welcome.</p>
+            </div>
+            <div class="ticket__stub">
+              <p class="ticket__price">£3<small>with tea</small></p>
+              <a class="button button--ink" href="#reserve" data-reserve="e7">Reserve a place</a>
+            </div>
+          </li>
+          <li class="ticket" id="e8" data-type="talk" data-status="open">
+            <p class="ticket__band"><time datetime="2027-02-11">Thu 11 Feb</time><span>7:30–9pm</span></p>
+            <div class="ticket__body">
+              <p class="ticket__type"><b>Talks and readings</b><span>Author talk</span></p>
+              <h3>Weft: a novel of the weaving sheds</h3>
+              <p class="ticket__desc">Debut novelist Agnes Thorp reads from <cite>Weft</cite>, set in a Calder valley weaving shed in 1911, and talks about what the archives wouldn’t tell her.</p>
+            </div>
+            <div class="ticket__stub">
+              <p class="ticket__price">£6</p>
+              <a class="button button--ink" href="#reserve" data-reserve="e8">Reserve a place</a>
+            </div>
+          </li>
+        </ol>
+        <p class="events__empty" id="events-empty" hidden>Nothing left on that shelf. <button type="button" data-filter-reset>Show everything</button></p>
+      </div>
+    </section>
+
+    <section class="letter" id="newsletter" aria-labelledby="letter-title">
+      <div class="wrap letter__grid">
+        <div class="letter__main">
+        <h2 id="letter-title">The Lantern Letter</h2>
+        <p class="letter__lede">Once a month, on the first Sunday: new events before they go up in the window, and what we’ve been reading.</p>
+        <div class="letter__form">
+          <!-- NEEDS: newsletter endpoint (mailing-list provider). The form validates in place and shows the confirmation below; nothing is posted until it is wired. -->
+          <form id="letter-form" novalidate>
+            <div class="field">
+              <label for="letter-email">Your email</label>
+              <div class="letter__row">
+                <input class="input" id="letter-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="letter-error" required>
+                <button class="button" type="submit">Send me the letter</button>
+              </div>
+              <p class="error" id="letter-error" role="alert"></p>
+            </div>
+          </form>
+          <div class="done" id="letter-done" hidden tabindex="-1">
+            <h3>You’re on the list</h3>
+            <p>The next one goes out on <span class="nowrap">Sunday 3 January</span>.</p>
+          </div>
+        </div>
+        </div>
+        <aside class="specimen" aria-label="What the next letter covers" data-sample>
+          <p class="specimen__head"><b>Next letter</b><span>Sunday 3 January</span></p>
+          <p>In this one:</p>
+          <ul>
+            <li>February’s programme, before it goes up in the window</li>
+            <li>The Far Shelf’s next two novels, so you can start early</li>
+            <li>What’s been on the counter since Christmas</li>
+          </ul>
+          <p class="specimen__foot">A sample of what a letter covers.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div class="wrap">
+        <div class="visit__top">
+          <div>
+            <h2 id="visit-title">Visit the shop</h2>
+            <p class="visit__intro">Opening hours, where to find us, and how to get in.</p>
+          </div>
+          <div class="visit__where">
+            <h3>Where</h3>
+            <!-- NEEDS: street address and postcode (not supplied; never invented) -->
+            <address>The Lantern Bookshop<br>Hebden Bridge<br>West Yorkshire</address>
+            <p><a class="textlink" href="https://www.openstreetmap.org/search?query=Hebden%20Bridge">Hebden Bridge on OpenStreetMap</a></p>
+          </div>
+        </div>
+
+        <!-- SAMPLE: replace with the real opening hours -->
+        <p class="sample-note">Sample hours, until the shop’s own are added.</p>
+        <ol class="week" aria-label="Opening hours (sample)" data-sample>
+          <li class="is-closed" data-day="1"><span class="week__day">Mon</span><span class="week__hours">Closed</span><span class="week__today"></span></li>
+          <li data-day="2"><span class="week__day">Tue</span><span class="week__hours">10am–5:30pm</span><span class="week__today"></span></li>
+          <li data-day="3"><span class="week__day">Wed</span><span class="week__hours">10am–5:30pm</span><span class="week__today"></span></li>
+          <li data-day="4"><span class="week__day">Thu</span><span class="week__hours">10am–5:30pm</span><span class="week__today"></span></li>
+          <li data-day="5"><span class="week__day">Fri</span><span class="week__hours">10am–5:30pm</span><span class="week__today"></span></li>
+          <li data-day="6"><span class="week__day">Sat</span><span class="week__hours">9:30am–6pm</span><span class="week__today"></span></li>
+          <li data-day="0"><span class="week__day">Sun</span><span class="week__hours">11am–4pm</span><span class="week__today"></span></li>
+        </ol>
+
+        <div class="visit__grid">
+          <div class="visit__access">
+            <h3>Getting in</h3>
+            <ul class="access">
+              <li><b>Step-free entrance</b><span>No steps at the door, so wheelchairs, buggies and wheeled shopping baskets come straight in.</span></li>
+              <li><b>Hearing loop in the event room</b><span>Switch your hearing aid to the T setting.</span></li>
+              <li><b>Anything else</b><span>Tell us when you reserve a place, in the “anything we should know” box, and we’ll have it sorted before you arrive.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEEDS: reservation endpoint (email to the shop, or a booking service). The form validates in place and shows a confirmation; nothing is posted until it is wired. -->
+    <dialog class="reserve" id="reserve" aria-labelledby="reserve-title" data-lenis-prevent>
+      <div class="reserve__inner">
+        <div class="reserve__top">
+          <div>
+            <h2 id="reserve-title">Reserve a place</h2>
+            <p class="reserve__event" id="reserve-event" aria-live="polite"></p>
+          </div>
+          <button class="reserve__close" type="button" data-close aria-label="Close">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+          </button>
+        </div>
+        <p class="sample-note" data-sample>Sample booking form: requests reach the shop once its booking system is linked to this page.</p>
+        <noscript><p>Booking here needs JavaScript. Ask at the counter instead.</p></noscript>
+        <form id="reserve-form" novalidate>
+          <div class="field">
+            <label for="r-event">Event</label>
+            <select class="input select" id="r-event" name="event">
+              <option value="e1">Sat 19 Dec, Stories for the longest night</option>
+              <option value="e2">Tue 12 Jan, The Far Shelf: January</option>
+              <option value="e3">Thu 14 Jan, Mapping the Moor (waiting list)</option>
+              <option value="e4">Sat 23 Jan, Cut, fold, staple</option>
+              <option value="e5">Fri 29 Jan, The Open Lectern (poetry open mic)</option>
+              <option value="e6">Sat 6 Feb, The bear who borrowed a book (waiting list)</option>
+              <option value="e7">Tue 9 Feb, The Far Shelf: February</option>
+              <option value="e8">Thu 11 Feb, Weft: a novel of the weaving sheds</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="r-name">Your name</label>
+            <input class="input" id="r-name" name="name" autocomplete="name" aria-describedby="r-name-error" required>
+            <p class="error" id="r-name-error"></p>
+          </div>
+          <div class="field">
+            <label for="r-email">Email</label>
+            <input class="input" id="r-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="r-email-hint r-email-error" required>
+            <p class="hint" id="r-email-hint">We send the confirmation here, and nothing else.</p>
+            <p class="error" id="r-email-error"></p>
+          </div>
+          <div class="field">
+            <label for="r-places">How many places</label>
+            <select class="input select" id="r-places" name="places">
+              <option>1</option><option selected>2</option><option>3</option><option>4</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="r-notes">Anything we should know? <span class="hint">(optional)</span></label>
+            <textarea class="input" id="r-notes" name="notes" rows="3"></textarea>
+          </div>
+          <div class="reserve__actions">
+            <button class="button" type="submit" id="r-submit">Hold my places</button>
+          </div>
+        </form>
+        <div class="done" id="reserve-done" hidden tabindex="-1">
+          <h3 id="reserve-done-title"></h3>
+          <p id="reserve-done-body"></p>
+          <div class="reserve__actions"><button class="button button--quiet" type="button" data-close>Back to the programme</button></div>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap site-foot__grid">
+      <div class="site-foot__brand">
+        <a class="wordmark" href="#main">The Lantern Bookshop</a>
+        <p>An independent bookshop in Hebden Bridge, West Yorkshire.</p>
+      </div>
+      <nav class="site-foot__links" aria-label="Footer">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#programme">The programme</a></li>
+          <li><a href="#newsletter">The monthly letter</a></li>
+          <li><a href="#visit">Hours and access</a></li>
+        </ul>
+      </nav>
+      <div class="site-foot__credits">
+        <h2>Credits</h2>
+        <p>Valley photograph: “Calder valley hebden bridge” by Scott L. Cockroft, public domain, via <a href="https://commons.wikimedia.org/wiki/File:Calder_valley_hebden_bridge.jpg">Wikimedia Commons</a>. Reprinted here as a two-colour halftone.</p>
+        <p>Set in Rozha One and Lexend.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lenis@1.3.31/dist/lenis.min.js"></script>
+  <script>
+  (() => {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    if (!reduce.matches && window.Lenis) {
+      window.lenis = new Lenis({ autoRaf: true, anchors: true });
+    }
+
+    /* menu */
+    const menuBtn = document.querySelector(".menu-button");
+    const nav = document.getElementById("site-nav");
+    const setMenu = (open) => { menuBtn.setAttribute("aria-expanded", String(open)); nav.dataset.open = String(open); };
+    menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
+    nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") { setMenu(false); menuBtn.focus(); } });
+
+    /* the moment: the programme re-sorts itself when a filter is picked (FLIP on transform/opacity) */
+    const list = document.getElementById("events");
+    const items = [...list.querySelectorAll(".ticket")];
+    const filters = document.querySelector(".filters");
+    const chips = [...filters.querySelectorAll(".chip")];
+    const hideSold = document.getElementById("hide-sold");
+    const count = document.getElementById("programme-count");
+    const empty = document.getElementById("events-empty");
+    const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight"];
+    const names = { all: "events", talk: "talks and readings", club: "club nights", kids: "kids’ events", workshop: "workshops" };
+    const one = { all: "event", talk: "talk or reading", club: "club night", kids: "kids’ event", workshop: "workshop" };
+    let current = "all";
+    filters.hidden = false;
+
+    function apply(type, animate = true) {
+      current = type;
+      chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.filter === type)));
+      const before = new Map(items.filter((i) => !i.hidden).map((i) => [i, i.getBoundingClientRect().top]));
+      let shown = 0, sold = 0;
+      items.forEach((i) => {
+        const show = (type === "all" || i.dataset.type === type) && !(hideSold.checked && i.dataset.status === "sold-out");
+        i.hidden = !show;
+        if (show) { shown++; if (i.dataset.status === "sold-out") sold++; }
+      });
+      empty.hidden = shown > 0;
+      const cap = (w) => w[0].toUpperCase() + w.slice(1);
+      const noun = shown === 1 ? one[type] : names[type];
+      const what = type === "all" && shown === 8 ? "All eight events" : `${cap(words[shown])} ${noun}`;
+      count.textContent = shown === 0 ? "Nothing matches those choices." : `${what}${sold ? `, ${words[sold]} of them sold out` : ""}${hideSold.checked ? ", sold-out ones hidden" : ""}.`;
+      const url = new URL(location.href);
+      if (type === "all") url.searchParams.delete("type"); else url.searchParams.set("type", type);
+      history.replaceState(null, "", url);
+      if (!animate || reduce.matches) return;
+      let n = 0;
+      items.filter((i) => !i.hidden).forEach((i) => {
+        const delay = Math.min(n++, 5) * 40;
+        const top = i.getBoundingClientRect().top;
+        const ease = "cubic-bezier(0.23, 1, 0.32, 1)";
+        if (before.has(i)) {
+          const dy = before.get(i) - top;
+          if (Math.abs(dy) > 1) i.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 420, easing: ease, delay, fill: "backwards" });
+        } else {
+          i.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: ease, delay, fill: "backwards" });
+        }
+        /* the re-print: each ticket's ink band rolls on left to right, like a pass through the drum */
+        i.querySelector(".ticket__band").animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 560, easing: "cubic-bezier(0.77, 0, 0.175, 1)", delay: delay + 80, fill: "backwards" });
+      });
+    }
+    chips.forEach((c) => c.addEventListener("click", () => apply(c.dataset.filter)));
+    hideSold.addEventListener("change", () => apply(current));
+    empty.querySelector("[data-filter-reset]").addEventListener("click", () => { hideSold.checked = false; apply("all"); });
+    const start = new URLSearchParams(location.search).get("type");
+    if (start && names[start]) apply(start, false);
+
+    /* hero index links: if the event is filtered out, show everything first */
+    document.querySelectorAll('.hero a[href^="#e"]').forEach((a) => a.addEventListener("click", () => {
+      const target = document.querySelector(a.getAttribute("href"));
+      if (target && target.hidden) { hideSold.checked = false; apply("all", false); }
+    }));
+
+    /* today on the week strip */
+    const today = document.querySelector(`.week li[data-day="${new Date().getDay()}"]`);
+    if (today) { today.dataset.today = ""; today.querySelector(".week__today").textContent = "Today"; }
+
+    /* forms */
+    const emailProblem = (v) => {
+      v = v.trim();
+      if (!v) return "Add your email so we can reach you.";
+      if (!v.includes("@")) return "That email is missing an @.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return "That email looks unfinished. Check the part after the @.";
+      return "";
+    };
+    const setError = (input, el, msg) => { el.textContent = msg; input.setAttribute("aria-invalid", msg ? "true" : "false"); };
+
+    /* newsletter */
+    const lf = document.getElementById("letter-form");
+    const le = document.getElementById("letter-email");
+    const lerr = document.getElementById("letter-error");
+    lf.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const msg = emailProblem(le.value);
+      setError(le, lerr, msg);
+      if (msg) { le.focus(); return; }
+      const btn = lf.querySelector("button");
+      btn.setAttribute("aria-busy", "true"); btn.disabled = true; btn.textContent = "Adding you…";
+      /* NEEDS: POST le.value to the mailing-list endpoint here */
+      setTimeout(() => {
+        lf.hidden = true;
+        const done = document.getElementById("letter-done");
+        done.hidden = false; done.focus();
+      }, 500);
+    });
+    le.addEventListener("input", () => { if (le.getAttribute("aria-invalid") === "true") setError(le, lerr, emailProblem(le.value)); });
+
+    /* reservation dialog */
+    const dlg = document.getElementById("reserve");
+    const rf = document.getElementById("reserve-form");
+    const rEvent = document.getElementById("r-event");
+    const rName = document.getElementById("r-name");
+    const rEmail = document.getElementById("r-email");
+    const rPlaces = document.getElementById("r-places");
+    const rSubmit = document.getElementById("r-submit");
+    const done = document.getElementById("reserve-done");
+    const info = (id) => {
+      const li = document.getElementById(id);
+      return { li, sold: li.dataset.status === "sold-out", title: li.querySelector("h3").textContent, when: `${li.querySelector("time").textContent}, ${li.querySelector(".ticket__band span").textContent}` };
+    };
+    function syncMode() {
+      const ev = info(rEvent.value);
+      document.getElementById("reserve-title").textContent = ev.sold ? "Join the waiting list" : "Reserve a place";
+      const line = document.getElementById("reserve-event");
+      line.hidden = false; line.textContent = `${ev.title}, ${ev.when}`;
+      rSubmit.textContent = ev.sold ? "Add me to the waiting list" : "Hold my places";
+    }
+    let opener = null;
+    function openReserve(id, from) {
+      opener = from;
+      rEvent.value = id;
+      rf.hidden = false; done.hidden = true;
+      rSubmit.removeAttribute("aria-busy"); rSubmit.disabled = false;
+      syncMode();
+      if (typeof dlg.showModal === "function") {
+        dlg.showModal();
+        if (window.lenis) window.lenis.stop();
+        rName.focus();
+      } else {
+        location.hash = "reserve";
+      }
+    }
+    if (typeof dlg.showModal === "function") {
+      document.querySelectorAll("[data-reserve]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openReserve(a.dataset.reserve, a); }));
+    }
+    dlg.addEventListener("close", () => { if (window.lenis) window.lenis.start(); if (opener) opener.focus(); });
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => dlg.close()));
+    rEvent.addEventListener("change", syncMode);
+    rName.addEventListener("input", () => { if (rName.getAttribute("aria-invalid") === "true" && rName.value.trim()) setError(rName, document.getElementById("r-name-error"), ""); });
+    rEmail.addEventListener("input", () => { if (rEmail.getAttribute("aria-invalid") === "true") setError(rEmail, document.getElementById("r-email-error"), emailProblem(rEmail.value)); });
+    rf.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameMsg = rName.value.trim() ? "" : "Add your name so we know whose places these are.";
+      const mailMsg = emailProblem(rEmail.value);
+      setError(rName, document.getElementById("r-name-error"), nameMsg);
+      setError(rEmail, document.getElementById("r-email-error"), mailMsg);
+      if (nameMsg) { rName.focus(); return; }
+      if (mailMsg) { rEmail.focus(); return; }
+      rSubmit.setAttribute("aria-busy", "true"); rSubmit.disabled = true;
+      rSubmit.textContent = "Sending…";
+      /* NEEDS: send { event, name, email, places, notes } to the reservation endpoint here */
+      setTimeout(() => {
+        const ev = info(rEvent.value);
+        const first = rName.value.trim().split(/\s+/)[0];
+        const n = Number(rPlaces.value);
+        const places = n === 1 ? "one place" : `${words[n]} places`;
+        document.getElementById("reserve-title").textContent = ev.sold ? "On the waiting list" : "Request noted";
+        document.getElementById("reserve-event").hidden = true;
+        document.getElementById("reserve-done-title").textContent = ev.sold ? ev.title : `${places[0].toUpperCase()}${places.slice(1)} at ${ev.title}`;
+        document.getElementById("reserve-done-body").textContent = ev.sold
+          ? `Noted for ${first}, with ${rEmail.value.trim()} as the contact, in case ${places} come free for ${ev.when}.`
+          : `Noted under ${first} for ${ev.when}, with ${rEmail.value.trim()} as the contact.`;
+        rf.hidden = true; done.hidden = false; done.focus();
+      }, 600);
+    });
+  })();
+  </script>
+</body>
+</html>
